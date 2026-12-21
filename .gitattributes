@@ -1,0 +1,6 @@
+# Giữ LF cho mọi file văn bản, kể cả khi clone trên Windows (Prettier yêu cầu LF).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
