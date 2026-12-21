@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* next-themes đặt class "dark" lên <html> */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Trạng thái chấm câu: đúng / gần đúng / sai (luôn kèm icon + chữ, không chỉ dùng màu) */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-near: var(--near);
+  --color-near-soft: var(--near-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Chế độ sáng. Mọi cặp chữ/nền phải đạt tương phản ≥ 4.5:1 (WCAG 2.2 AA). */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #fffdf8;
+  --foreground: #1c1a14;
+  --card: #ffffff;
+  --card-foreground: #1c1a14;
+  --popover: #ffffff;
+  --popover-foreground: #1c1a14;
+  /* Màu mật ong: chữ trên nền vàng luôn là màu mực đậm */
+  --primary: #f2b705;
+  --primary-foreground: #1c1a14;
+  --secondary: #f4f1ea;
+  --secondary-foreground: #1c1a14;
+  --muted: #f4f1ea;
+  --muted-foreground: #615b4e;
+  --accent: #fcefc2;
+  --accent-foreground: #1c1a14;
+  --destructive: #b4441e;
+  --border: #e6e1d6;
+  --input: #d9d3c5;
+  /* Viền focus phải đạt ≥ 3:1 với nền, nên dùng hổ phách đậm thay vì vàng sáng */
+  --ring: #8a5a00;
+  --success: #1e7a3c;
+  --success-soft: #e3f4e8;
+  --near: #8a5a00;
+  --near-soft: #fdf1d3;
+  --wrong: #b4441e;
+  --wrong-soft: #fbe6de;
+}
+
+/* Chế độ tối: nền ấm, không dùng đen tuyền */
+.dark {
+  color-scheme: dark;
+  --background: #14130f;
+  --foreground: #f3efe6;
+  --card: #1d1b16;
+  --card-foreground: #f3efe6;
+  --popover: #1d1b16;
+  --popover-foreground: #f3efe6;
+  --primary: #f5c518;
+  --primary-foreground: #1c1a14;
+  --secondary: #26241e;
+  --secondary-foreground: #f3efe6;
+  --muted: #26241e;
+  --muted-foreground: #b0a999;
+  --accent: #3a3220;
+  --accent-foreground: #f3efe6;
+  --destructive: #ff8a65;
+  --border: #34312a;
+  --input: #46423a;
+  --ring: #f5c518;
+  --success: #5fd08a;
+  --success-soft: #16301f;
+  --near: #f2b84b;
+  --near-soft: #33280f;
+  --wrong: #ff8a65;
+  --wrong-soft: #3a1d14;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Tôn trọng người dùng tắt chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

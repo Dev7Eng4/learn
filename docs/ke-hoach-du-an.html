@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch dự án Beelingual</title>
+<meta name="claude:search" content="Kế hoạch triển khai web app luyện nghe bằng chép chính tả, học được nhiều ngôn ngữ, giao diện đa ngôn ngữ: mô tả dự án, biểu đồ Gantt theo tuần tự tính ngày, danh sách epic, task và subtask có ước lượng ngày công, cùng các ticket test phải pass cho từng tính năng. Người xem đánh dấu task xong và ghi Pass hoặc Fail cho từng test case. Dạng project plan, roadmap, test plan, sprint backlog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1715);--ink:light-dark(#0f1b18,#e8f1ed);--mut:light-dark(#566661,#9db1aa);--line:light-dark(#d7e1dd,#24332f);--panel:light-dark(#f3f7f5,#13201d);--g:#00463c;--ga:light-dark(#00463c,#8fdcc3);--lime:#e6f5c8;--coral:#ff6f59;--hero:light-dark(#00463c,#003a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 10px}
+a{color:var(--ga)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+.hero{background:var(--hero);color:#fff}
+.hero a{color:var(--lime)}
+.lead{font-size:clamp(17px,1.8vw,21px);max-width:62ch;margin-top:14px;color:#e6f5c8}
+.lead b{color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:18px 0 22px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center}
+.hero input[type=date]{color-scheme:dark;background:#00362f;color:#fff;border:1px solid #2f7b6c;border-radius:6px;font:16px Inter,sans-serif;padding:8px 10px;min-height:44px}
+.gantt{min-width:660px;position:relative}
+.gr{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;min-height:27px}
+.gl{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.gl b{font-weight:600;color:var(--lime);margin-right:4px}
+.gt{position:relative;height:27px}
+.gh .gt{height:24px}
+.mo{position:absolute;top:2px;font-size:13px;color:#b9d8cd;white-space:nowrap;padding-left:4px}
+.gp{margin-top:8px;border-top:1px solid #2f6e61}
+.gp .gl{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:15px;color:#fff}
+.bar{position:absolute;top:6px;height:15px;border-radius:3px}
+.p-MVP{background:var(--lime)}
+.p-v11{background:rgba(255,255,255,.55)}
+.p-v2{border:2px solid var(--lime)}
+.p-v3{border:2px dashed var(--lime)}
+.bd{position:absolute;top:4px;font-size:13px;color:#cfe6dc;white-space:nowrap}
+.ms{position:absolute;top:7px;width:13px;height:13px;background:var(--coral);transform:translateX(-50%) rotate(45deg)}
+.mt{position:absolute;top:3px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.ov{position:absolute;top:0;bottom:0;left:220px;right:0;pointer-events:none}
+.ml{position:absolute;top:0;bottom:0;border-left:1px solid #2f6e61}
+.hol{position:absolute;top:24px;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.13) 0 4px,transparent 4px 9px)}
+.hol span{position:absolute;bottom:2px;left:2px;font-size:13px;font-weight:500;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #2f7b6c;margin-top:22px}
+.figs div{padding:14px 14px 0 0}
+.figs b{display:block;font:700 clamp(28px,3.6vw,40px)/1.05 "Inter Tight",Inter,sans-serif;color:#fff}
+.figs span{font-size:14px;color:#b9d8cd}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px}
+.cols h3{margin:6px 0 10px}
+ul{padding-left:20px;margin:0 0 10px}
+li{margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin:10px 0 18px}
+.steps div{background:var(--panel);padding:14px}
+.steps b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.steps .on{background:var(--g);color:#fff}
+.steps small{font-size:14px;color:inherit;opacity:.85}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td ul{list-style:none;padding:0;margin:6px 0 0}
+td li{margin:0}
+td li label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;min-height:32px;cursor:pointer;color:var(--mut)}
+td li input:checked+span{text-decoration:line-through}
+.ck{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--g);margin:0;flex:none}
+tr.done>td>b,tr.done>td>.tn{text-decoration:line-through;color:var(--mut)}
+.ep{margin-top:34px}
+.eh{margin-bottom:8px}
+.eh h3{margin-bottom:6px}
+.meta{font-size:14px;color:var(--mut)}
+.meta .ok{color:var(--ga);font-weight:600}
+.bar2{height:6px;background:var(--line);margin:8px 0 4px;max-width:420px}
+.bar2 i{display:block;height:100%;background:var(--g)}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
+select,input[type=search]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+.flt label{display:flex;gap:8px;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pr{display:inline-block;font-weight:600;font-size:13px;padding:1px 7px;border-radius:4px;border:1px solid var(--line)}
+.pr.P0{background:var(--coral);color:#1b0b07;border-color:var(--coral)}
+.pr.P1{background:var(--panel)}
+.lb{font-weight:600}
+td p{margin:4px 0 0;color:var(--mut)}
+td p .lb{color:var(--ink)}
+select[data-v=pass]{background:var(--g);color:#fff;border-color:var(--g)}
+select[data-v=fail]{background:var(--coral);color:#1b0b07;border-color:var(--coral)}
+select[data-v=skip]{background:var(--panel)}
+.gate{font-weight:600}
+.gate.ok{color:var(--ga)}
+.gate.no{color:light-dark(#b8361f,#ff8c7a)}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.panel{background:var(--panel)}
+.tech td:first-child{font-weight:600;width:28%}
+.sm{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.ck{justify-content:flex-start;width:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band" id="timeline">
+<div class="wrap">
+<h1>Kế hoạch dự án Beelingual</h1>
+<p class="lead">Web app luyện nghe bằng chép chính tả cho người học mọi ngôn ngữ, bắt đầu với tiếng Anh cho người Việt. Kiến trúc đa ngôn ngữ có từ MVP. Với 1 dev full-stack, <b>MVP ra mắt beta ngày <span id="dMvp">…</span></b>, v1.1 xong ngày <b id="dV11">…</b>, v2 xong ngày <b id="dV2">…</b>, v3 (thêm 2 ngôn ngữ học) xong ngày <b id="dV3">…</b>. Mỗi epic chỉ được đóng khi các ticket test của nó đạt điều kiện Done.</p>
+<div class="ctl">
+<label for="start">Ngày bắt đầu <input type="date" id="start"></label>
+<span>Ngày tự tính: bỏ qua thứ Bảy, Chủ nhật và các kỳ nghỉ lễ được tô sọc. Đổi ngày bắt đầu là cả kế hoạch dịch theo.</span>
+</div>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<div class="figs">
+<div><b id="fDays">…</b><span>ngày công dev (cả 4 giai đoạn)</span></div>
+<div><b id="fMvpW">…</b><span>tuần làm việc cho MVP</span></div>
+<div><b id="fTasks">…</b><span>task đã xong</span></div>
+<div><b id="fTc">…</b><span>test case đã pass</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Mục lục">
+<a href="#tong-quan">Tổng quan</a><a href="#da-ngon-ngu">Đa ngôn ngữ</a><a href="#timeline">Timeline</a><a href="#task">Task và subtask</a><a href="#test">Ticket test</a><a href="#quy-trinh">Quy trình Done</a>
+</nav>
+
+<main>
+<section class="band" id="tong-quan">
+<div class="wrap">
+<h2>Dự án làm gì, cho ai, khác ở đâu</h2>
+<div class="cols">
+<div>
+<h3>Mục tiêu</h3>
+<p>Người học nghe từng câu, gõ lại, được chấm theo từng từ, rồi đọc lại câu đó (shadowing). App lưu các lỗi hay gặp và cho ôn lại câu sai theo lịch. Sản phẩm hướng toàn cầu: học nhiều ngôn ngữ, giao diện và bản dịch theo tiếng mẹ đẻ của người học.</p>
+<ul>
+<li>MVP: học tiếng Anh, giao diện tiếng Việt và tiếng Anh, 40 bài A1–B1, 50–100 người dùng beta.</li>
+<li>v3: thêm 1 ngôn ngữ Latinh có dấu và 1 ngôn ngữ CJK, giao diện thêm 3–5 ngôn ngữ.</li>
+<li>Chỉ số chính: ≥ 70% khách mới làm xong 1 câu, ≥ 35% làm xong 1 bài ở lần đầu, quay lại sau 7 ngày ≥ 15%.</li>
+</ul>
+<h3>Đối tượng</h3>
+<ul>
+<li>Người mất gốc muốn nghe được câu đơn giản.</li>
+<li>Sinh viên, người đi làm luyện TOEIC, IELTS.</li>
+<li>Giáo viên muốn giao bài nghe cho lớp (v2).</li>
+</ul>
+</div>
+<div>
+<h3>Khác biệt so với các trang cùng thể loại</h3>
+<ul>
+<li>Giao diện và bản dịch bằng tiếng mẹ đẻ của người học; không có quảng cáo trong lúc học.</li>
+<li>Một app học được nhiều ngôn ngữ, chấm điểm đúng đặc thù từng ngôn ngữ.</li>
+<li>Hai cách học trong một app: đi theo lộ trình có sẵn, hoặc tự chọn bài trong thư viện; bài làm ở đâu cũng tính vào chuỗi ngày học và hàng đợi ôn.</li>
+<li>Gõ sai chính tả nhẹ thì báo “gần đúng”, không báo sai hẳn.</li>
+<li>Sổ lỗi cá nhân: âm cuối, số đếm, từ chức năng, từ đồng âm.</li>
+<li>Câu sai tự quay lại để ôn theo lịch (thuật toán FSRS).</li>
+<li>Chấm phát âm khi đọc lại câu; tự tạo bài từ audio của mình (v2).</li>
+</ul>
+<h3>Nội dung hợp pháp</h3>
+<p>Tự thu âm hoặc dùng TTS, tài liệu public domain và Creative Commons, video YouTube chỉ nhúng. Không dùng audio đề thi có bản quyền.</p>
+</div>
+</div>
+
+<h3 style="margin:30px 0 4px">Phạm vi theo giai đoạn</h3>
+<div class="steps">
+<div class="on"><b>MVP</b><small>Trang chủ hai tab: Lộ trình theo chặng và Thư viện tự chọn bài, màn chép chính tả có chế độ tập trung, giao diện sáng / tối / theo hệ thống, chấm theo từng từ, player theo câu, phím tắt, tài khoản và chế độ khách, tiến độ, trang quản trị tách câu bằng AI, 40 bài.</small></div>
+<div><b>v1.1</b><small>Sổ lỗi, ôn tập theo lịch, streak và mục tiêu ngày, XP và bảng xếp hạng, kiểm tra trình độ, PWA học offline.</small></div>
+<div><b>v2</b><small>Shadowing chấm phát âm, tự tạo bài, AI giải thích lỗi, quiz từ vựng song ngữ, lớp học cho giáo viên, gói Pro.</small></div>
+<div><b>v3</b><small>Ngôn ngữ học thứ hai (Tây Ban Nha hoặc Pháp), thứ ba (Nhật hoặc Trung), giao diện thêm 3–5 ngôn ngữ, sẵn sàng RTL.</small></div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Công nghệ</h3>
+<div class="scroll"><table class="tech">
+<tbody>
+<tr><td>Web và API</td><td>Next.js (App Router), TypeScript</td></tr>
+<tr><td>Giao diện</td><td>Tailwind CSS, shadcn/ui, CSS logic (sẵn sàng RTL), font Noto theo hệ chữ</td></tr>
+<tr><td>Đa ngôn ngữ</td><td>next-intl (thông điệp ICU), Tolgee cho người dịch, Intl cho ngày và số, Intl.Segmenter để tách chữ CJK</td></tr>
+<tr><td>Dữ liệu, đăng nhập</td><td>PostgreSQL trên Supabase, Drizzle ORM, Supabase Auth (Google, magic link), Row Level Security</td></tr>
+<tr><td>Audio</td><td>Cloudflare R2 + CDN; 1 file mỗi bài, mỗi câu là cặp start/end; wavesurfer.js cho trang quản trị</td></tr>
+<tr><td>Tách câu</td><td>Worker Python: ffmpeg + WhisperX, hàng đợi Inngest hoặc BullMQ</td></tr>
+<tr><td>AI và giọng nói (v2)</td><td>Azure Pronunciation Assessment; Claude Haiku 5.5 cho giải thích lỗi</td></tr>
+<tr><td>Kiểm thử</td><td>Vitest (unit), Playwright (E2E), axe-core (tiếp cận), Lighthouse</td></tr>
+<tr><td>Vận hành</td><td>Vercel, Sentry, PostHog, GitHub Actions</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Nhân sự và giả định</h3>
+<ul>
+<li><b>Dev full-stack</b>, toàn thời gian: làm mọi task “Dev”, tự chạy ticket test.</li>
+<li><b>Designer</b>, khoảng 2 tuần đầu: epic E0.</li>
+<li><b>Người làm nội dung</b>, bán thời gian: kịch bản, thu âm, duyệt câu và bản dịch.</li>
+<li>1 ngày công = khoảng 6 giờ làm tập trung. Ước lượng đã gồm viết unit test.</li>
+<li>Mỗi epic có 1 task “Chạy ticket test” ở cuối; mỗi giai đoạn có 1 task dự phòng.</li>
+<li>Ngày nghỉ Tết 2027 là dự kiến; sửa lại khi có lịch chính thức.</li>
+</ul>
+<p class="sm">Ước lượng chi tiết cho MVP là <b id="mvpW2">…</b> tuần làm việc, dài hơn mốc 6 tuần sơ bộ trong tài liệu phương án. Phần chênh là kiểm thử theo ticket, nhập nội dung và dự phòng.</p>
+<h3>Rủi ro chính</h3>
+<ul>
+<li>Mốc câu lệch làm mất âm đầu hoặc cuối: đệm ±150 ms, có nút báo “câu bị cắt”.</li>
+<li>Chấm quá khắt khe làm người học nản: bảng tương đương và chế độ dễ.</li>
+<li>Safari iOS chặn tự phát audio: mở khoá ở lần chạm đầu.</li>
+<li>Chi phí GPU cho Whisper: chỉ chạy khi tạo bài.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="da-ngon-ngu" style="margin-top:44px">Đa ngôn ngữ có từ ngày đầu, nội dung mở rộng dần</h2>
+<p>Mọi bảng, API và màn hình phân biệt rõ 3 chiều ngôn ngữ. Làm ngay ở MVP tốn thêm khoảng 6 ngày công. Nếu để sau, phải sửa lại toàn bộ dữ liệu và URL.</p>
+<div class="steps">
+<div class="on"><b>Ngôn ngữ giao diện</b><small>ui_locale: vi, en, ja… Quyết định chữ trên nút, menu, email, định dạng ngày và số. Nằm trong URL.</small></div>
+<div><b>Ngôn ngữ đang học</b><small>target_lang: en, es, ja… Quyết định nội dung, cách chấm, cách tách câu, font, thang cấp độ.</small></div>
+<div><b>Ngôn ngữ bản dịch</b><small>native_lang: vi, ko, pt-BR… Quyết định bản dịch câu, giải thích lỗi, quiz từ vựng.</small></div>
+</div>
+<div class="cols">
+<div>
+<h3>URL và nội dung</h3>
+<pre><code>/{ui_locale}/learn/{target_lang}/{chủ-đề}/{bài}
+/vi/learn/en/short-stories/first-snowfall
+/ja/learn/en/short-stories/first-snowfall
+/vi/learn/ja/daily-life/at-the-konbini</code></pre>
+<ul>
+<li>Cùng một bài, cùng kho câu; tên chủ đề và bản dịch câu nằm ở bảng bản dịch riêng theo locale.</li>
+<li>Thiếu bản dịch thì dùng tiếng Anh, không để trống.</li>
+<li>Mỗi trang có hreflang; sitemap chia theo locale.</li>
+</ul>
+</div>
+<div>
+<h3>Cái thay đổi theo ngôn ngữ đang học</h3>
+<div class="scroll"><table class="tech"><tbody>
+<tr><td>Chấm điểm</td><td>LanguagePack: tiếng Anh chấm theo từ; Nhật, Trung chấm theo ký tự; Latinh có dấu cho phép thiếu dấu là “gần đúng”</td></tr>
+<tr><td>Nhập liệu</td><td>Hỗ trợ IME (Telex, Nhật, Trung, Hàn): không chấm khi đang soạn chữ; thanh ký tự có dấu</td></tr>
+<tr><td>Cấp độ</td><td>CEFR, JLPT, HSK, TOPIK; quy đổi chung ra level_rank 1–6</td></tr>
+<tr><td>Tách câu, giọng</td><td>WhisperX theo ngôn ngữ; dấu câu 。！？; giọng TTS theo accent</td></tr>
+<tr><td>Hiển thị</td><td>Furigana, pinyin bằng thẻ ruby; font Noto chỉ tải khi cần</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<p class="sm">Tên tạm <b>Beelingual</b> (bee + bilingual), khẩu hiệu "Busy as a bee, a little better every day": chăm chỉ như ong, mỗi ngày tốt hơn một chút, nói được nhiều ngôn ngữ. Dự phòng: Beelingo. Tra web ngày 21/12/2026 chưa thấy app nào dùng hai tên này. Cần kiểm tra tên miền và nhãn hiệu trước khi chốt.</p>
+</div>
+</section>
+
+<section class="band panel" id="task">
+<div class="wrap">
+<h2>Task và subtask</h2>
+<p>Mỗi epic gồm các task theo thứ tự làm. Ngày bắt đầu và kết thúc tự tính theo người phụ trách và các phụ thuộc. Tick ô bên trái khi xong task, tick từng subtask khi làm.</p>
+<div class="flt">
+<select id="fPh" aria-label="Lọc giai đoạn"><option value="">Mọi giai đoạn</option><option>MVP</option><option>v1.1</option><option>v2</option><option>v3</option></select>
+<select id="fTr" aria-label="Lọc người phụ trách"><option value="">Mọi người phụ trách</option><option>Dev</option><option>Thiết kế</option><option>Nội dung</option></select>
+<input type="search" id="fQ" placeholder="Tìm task, subtask…" aria-label="Tìm task">
+<label><input type="checkbox" id="fDone"> Ẩn task đã xong</label>
+</div>
+<p class="note" id="note" aria-live="polite">Đang kết nối dữ liệu chung…</p>
+<div id="tasks"></div>
+</div>
+</section>
+
+<section class="band" id="test">
+<div class="wrap">
+<h2>Ticket test phải pass</h2>
+<p>Khi một epic làm xong, chạy từng test case bên dưới rồi chọn kết quả. Epic đạt <b>Done</b> khi: mọi test P0 đều Pass, không còn test nào Fail, và ít nhất 90% test P1 Pass.</p>
+<div class="flt">
+<select id="tPh" aria-label="Lọc giai đoạn"><option value="">Mọi giai đoạn</option><option>MVP</option><option>v1.1</option><option>v2</option><option>v3</option></select>
+<select id="tPr" aria-label="Lọc ưu tiên"><option value="">Mọi ưu tiên</option><option>P0</option><option>P1</option><option>P2</option></select>
+<select id="tSt" aria-label="Lọc kết quả"><option value="">Mọi kết quả</option><option value="none">Chưa chạy</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="skip">Bỏ qua</option></select>
+</div>
+<div id="tests"></div>
+</div>
+</section>
+
+<section class="band panel" id="quy-trinh">
+<div class="wrap">
+<h2>Một ticket đi từ Todo đến Done như thế nào</h2>
+<div class="steps">
+<div><b>Todo</b><small>Task có mô tả, subtask và ước lượng.</small></div>
+<div><b>Đang làm</b><small>Nhánh riêng, PR nhỏ, unit test đi kèm code.</small></div>
+<div><b>Review</b><small>CI xanh (lint, typecheck, test), có link preview.</small></div>
+<div><b>Chạy ticket test</b><small>Chạy test case của epic trên bản preview, ghi Pass/Fail ở trang này.</small></div>
+<div class="on"><b>Done</b><small>Đạt điều kiện Done, merge vào main, deploy.</small></div>
+</div>
+<div class="cols">
+<div>
+<h3>Định nghĩa Done</h3>
+<ul>
+<li>Code đã review và merge; CI xanh.</li>
+<li>Mọi test P0 Pass, không test nào Fail, P1 Pass ≥ 90%.</li>
+<li>Test tự động (Unit, E2E) được thêm vào CI để chạy lại mỗi PR.</li>
+<li>Không lỗi mới trong Sentry sau 24 giờ trên bản preview hoặc production.</li>
+<li>Cập nhật tài liệu nếu đổi API hoặc dữ liệu.</li>
+</ul>
+</div>
+<div>
+<h3>Ưu tiên và loại test</h3>
+<ul>
+<li><b>P0</b>: chặn ra mắt. Fail là không được đóng epic.</li>
+<li><b>P1</b>: phải xong trước khi đóng giai đoạn.</li>
+<li><b>P2</b>: nên có, được dời sang giai đoạn sau.</li>
+<li><b>Unit</b> chạy bằng Vitest, <b>E2E</b> bằng Playwright, <b>A11y</b> bằng axe-core và trình đọc màn hình, <b>Thủ công</b> làm theo các bước ghi trong ticket.</li>
+<li>Test Fail: mở bug kèm ID test case (vd “TC-E4-03”), sửa xong chạy lại cả ticket.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold=s=>String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/g,"d");
+const HOL=[["2027-02-04","2027-02-10","Nghỉ Tết (dự kiến)"],["2027-04-30","2027-05-01","Nghỉ 30/4"]];
+const DEF="2027-01-04";
+
+/* [tên task, người phụ trách, ngày công, [subtask], phụ thuộc (epic hoặc epic.task)] ; test: [loại, ưu tiên, kịch bản, bước, kỳ vọng] */
+const E=[
+{id:"E0",ph:"MVP",tr:"Thiết kế",td:0.5,n:"Thiết kế và kiểm chứng UX",f:"Nền cho F1–F9",d:"Chốt persona, luồng chính và giao diện 6 màn trước khi dev làm màn chép chính tả.",
+t:[["Nghiên cứu người học và persona","Thiết kế",1,["Phỏng vấn 5 người học, 15 phút mỗi người","Chốt 2 persona: người mất gốc, người luyện thi","Liệt kê 10 việc họ cần làm trên app"]],
+["Wireframe luồng chính","Thiết kế",1.5,["Trang chủ → chủ đề → bài → chép chính tả → tổng kết","5 trạng thái của một câu","Bản mobile 375 px"]],
+["Giao diện 6 màn trên Figma","Thiết kế",3.5,["Trang chủ hai tab Lộ trình / Thư viện, Chủ đề, Danh sách bài, Chép chính tả, Tổng kết, Cài đặt","Lộ trình dạng tổ ong: ô đã xong, đang học, chưa mở; bản mobile dạng danh sách dọc","Mọi màn có bản sáng và bản tối; màu đúng, gần đúng, sai có bộ riêng cho nền tối","Màn chép chính tả có chế độ tập trung (ẩn danh sách câu)","Bộ component: nút, ô nhập, chip tốc độ, thanh tiến độ, nút chuyển Sáng / Tối / Hệ thống"]],
+["Prototype và thử với người dùng","Thiết kế",1.5,["Prototype bấm được trên Figma","Thử với 5 người, ghi lại chỗ vướng","Sửa thiết kế theo kết quả"]],
+["Bàn giao design tokens","Thiết kế",0.5,["Màu, cỡ chữ, khoảng cách, bo góc dạng biến","Ghi chú tương tác và hiệu ứng"]]],
+tc:[["Thiết kế","P0","Prototype không có ngõ cụt","Bấm thử luồng trang chủ → bài → làm 3 câu → tổng kết → bài tiếp theo.","Mọi màn có đường đi tiếp hoặc quay lại; không có nút chết."],
+["Thiết kế","P0","Người mới dùng được ngay","Đưa prototype cho 5 người chưa từng xem, yêu cầu làm câu đầu tiên, không hướng dẫn.","Ít nhất 4/5 người làm xong câu đầu trong dưới 60 giây."],
+["A11y","P0","Tương phản màu đủ chuẩn","Kiểm mọi cặp màu chữ và nền trong tokens bằng plugin kiểm tương phản.","Mọi cặp ≥ 4.5:1 với chữ thường, ≥ 3:1 với chữ lớn và icon."],
+["Thiết kế","P1","Đủ trạng thái và kích thước","Rà file Figma.","Có đủ 5 trạng thái câu, bản 375 px và 1280 px, chế độ sáng và tối."],
+["Thiết kế","P1","Hiểu ngay hai cách học","Đưa prototype cho 5 người: yêu cầu học tiếp bài trong lộ trình, rồi tìm một bài về du lịch trong thư viện.","Ít nhất 4/5 người làm được cả hai việc, mỗi việc dưới 30 giây, không cần giải thích."],
+["A11y","P0","Tương phản ở chế độ tối","Kiểm mọi cặp màu chữ và nền trong token của chế độ tối, kể cả chip đúng, gần đúng, sai.","Mọi cặp ≥ 4.5:1 với chữ thường; đúng, gần đúng, sai vẫn phân biệt được khi xem ảnh đen trắng."],
+["Thiết kế","P2","Token khớp với code","So file token bàn giao với bảng màu trong Figma.","Không màu hoặc cỡ chữ nào dùng trong thiết kế mà thiếu trong token."],
+["Thiết kế","P1","Thiết kế chịu được nhiều ngôn ngữ","Thay chữ trên màn chép chính tả bằng chuỗi dài hơn 40% (kiểu tiếng Đức) và bằng chữ Nhật có furigana.","Nút, thanh trên, ô nhập không tràn hay chồng chữ; furigana không đè dòng trên."]]},
+
+{id:"E1",ph:"MVP",n:"Nền tảng dự án",f:"Hạ tầng",d:"Repo, cơ sở dữ liệu, CI/CD, giám sát và đa ngôn ngữ, đủ để các epic sau chỉ tập trung vào tính năng.",
+t:[["Khởi tạo repo Next.js + TypeScript","Dev",0.5,["Next.js App Router, pnpm, ESLint, Prettier","Thư mục: app/, features/, lib/, db/","README cách chạy local"]],
+["Design tokens, Tailwind, shadcn/ui, chế độ tối","Dev",1.5,["Chuyển token Figma sang biến CSS cho cả sáng và tối","Cài Button, Dialog, Select, Tabs, Toast","next-themes: nút Sáng / Tối / Theo hệ thống, mặc định theo hệ thống","Áp theme trước khi trang hiện ra để không nháy màu; khách lưu trên trình duyệt"],"E0"],
+["Supabase và Drizzle: schema, migration","Dev",2,["Project Supabase cho dev và prod","Schema theo tài liệu phương án, có languages, level_systems, user_languages","Chữ hiển thị tách sang bảng bản dịch theo locale (chủ đề, câu)","Seed: ngôn ngữ en, vi; 2 chủ đề, 3 bài mẫu"]],
+["CI/CD","Dev",1,["GitHub Actions: lint, typecheck, test","Vercel preview cho mỗi PR","Khoá nhánh main: bắt buộc CI xanh"]],
+["Giám sát","Dev",0.5,["Sentry kèm source map","PostHog: khung sự kiện, gắn ui_locale và target_lang"]],
+["Nền tảng đa ngôn ngữ giao diện","Dev",1.5,["next-intl, thông điệp ICU cho vi và en","Route /{ui_locale}/learn/{target_lang}/…, nhận locale từ cookie và trình duyệt","Chỉ dùng thuộc tính CSS logic để sẵn sàng RTL; font Noto theo hệ chữ","Tolgee cho người dịch; CI chặn khi thiếu key"]]],
+tc:[["Thủ công","P0","Chạy được ở máy mới","Clone repo, làm theo README, chạy lệnh dev.","Trang mở ở localhost, không lỗi console, mất dưới 15 phút."],
+["Thủ công","P0","CI chặn code lỗi","Mở PR có lỗi type cố ý.","CI đỏ ở bước typecheck, không merge được vào main."],
+["Thủ công","P1","Mỗi PR có bản preview","Mở PR bất kỳ.","Có link Vercel preview trong PR trong vòng 5 phút."],
+["Thủ công","P0","Migration chạy lặp lại an toàn","Chạy migration trên DB trống, rồi chạy lại lần 2.","Lần 1 tạo đủ bảng; lần 2 không lỗi, không đổi dữ liệu."],
+["Thủ công","P1","Sentry nhận lỗi","Ném lỗi thử ở một route.","Sentry có event, stack trace trỏ đúng dòng mã nguồn."],
+["A11y","P1","Chế độ tối đọc được","Bật chế độ tối của hệ điều hành, mở mọi trang có sẵn.","Không còn chữ tối trên nền tối hoặc nền trắng lọt ra."],
+["E2E","P0","Chuyển Sáng / Tối / Theo hệ thống","Chọn Tối rồi tải lại trang; chọn Theo hệ thống rồi đổi chế độ của hệ điều hành.","Tối vẫn giữ sau khi tải lại; ở Theo hệ thống, trang đổi màu ngay khi hệ điều hành đổi, không cần tải lại."],
+["Thủ công","P0","Không nháy màu khi tải trang","Đặt Tối, giả lập mạng Slow 3G, tải lại trang chủ và màn chép chính tả, quay màn hình.","Không có khung hình nền trắng nào trước khi trang hiện nền tối."],
+["A11y","P1","Quét tương phản cả hai chế độ","Chạy axe-core trên mọi trang, lần lượt ở chế độ sáng và tối.","Không lỗi color-contrast ở cả hai chế độ."],
+["E2E","P0","Đổi ngôn ngữ giao diện","Chuyển vi ↔ en ở menu, tải lại trang.","Mọi chuỗi đổi theo; URL đổi locale; lựa chọn được nhớ; không hiện key thô kiểu “home.title”."],
+["Thủ công","P1","Không có chữ viết cứng","Chạy luật lint i18n trên toàn repo.","Không còn chuỗi giao diện viết thẳng trong component."],
+["Thủ công","P1","CI chặn thiếu bản dịch","Thêm key mới vào en mà không thêm vào vi.","CI báo thiếu key; không merge được."],
+["A11y","P1","Sẵn sàng RTL","Đặt tạm dir=rtl cho layout chính.","Bố cục lật đúng chiều, không vỡ; không còn margin-left hoặc margin-right viết cứng."],
+["Thủ công","P1","Font nhiều hệ chữ","Mở trang mẫu có chữ Việt, Nhật, Trung, Hàn.","Hiện đúng chữ, không có ô vuông; font CJK chỉ tải khi trang có chữ đó."]]},
+
+{id:"E2",ph:"MVP",n:"Thuật toán chấm điểm",f:"F3",d:"Hàm chấm theo từng từ, chấp nhận cách viết tương đương, báo gần đúng khi gõ sai nhẹ. Đây là trái tim của app.",
+t:[["Giao diện LanguagePack, lõi chấm độc lập ngôn ngữ","Dev",1,["Interface: normalize, tokenize, equivalents, near, splitSentences","Lõi so khớp chỉ gọi qua pack, không biết ngôn ngữ cụ thể","Chuẩn hoá Unicode NFKC trước mọi bước"]],
+["Pack tiếng Anh: chuẩn hoá văn bản","Dev",1,["Chữ thường, bỏ dấu câu, gộp khoảng trắng","Nháy cong → nháy thẳng, xử lý gạch nối","Tách từ, giữ bản gốc để hiển thị"]],
+["Bảng tương đương","Dev",1,["Viết tắt: I'm, don't, gonna…","Số ↔ chữ từ 0 đến 1000, năm, giờ","Anh-Anh ↔ Anh-Mỹ: 200 cặp phổ biến","Đọc thêm alt_texts của từng câu"]],
+["So khớp theo tiền tố và gần đúng","Dev",1,["Trạng thái: đúng, gần đúng, sai, ẩn","Levenshtein ≤ 1 với từ ngắn, ≤ 2 với từ trên 5 ký tự","Phát hiện thừa từ ở cuối câu"]],
+["Bộ unit test ít nhất 50 ca","Dev",1,["Vitest, chạy trong CI","Coverage hàm chấm ≥ 95%","Đo tốc độ với câu 40 từ"]]],
+tc:[["Unit","P0","Câu đúng hoàn toàn","Đáp án “Today is the first snowfall.”, gõ “today is the first snowfall”.","Mọi từ đúng; không phân biệt hoa thường và dấu câu."],
+["Unit","P0","Từ sai đầu tiên và phần bị che","Đáp án “Today is the first snowfall”, gõ “it is snowing”.","Từ 1 sai và hiện “Today”; các từ sau che bằng * đúng số ký tự: ** *** ***** ********."],
+["Unit","P0","Gõ sai chính tả nhẹ","Gõ “snwo” cho “snow”; gõ “snowfal” cho “snowfall”.","Cả hai là gần đúng, không phải sai."],
+["Unit","P0","Viết tắt tương đương","Gõ “I am” cho “I'm”; gõ “do not” cho “don't”.","Tính là đúng."],
+["Unit","P1","Nháy cong và nháy thẳng","Đáp án “I’m” (nháy cong), gõ “I'm”.","Tính là đúng."],
+["Unit","P0","Số và chữ","Gõ “15” cho “fifteen”; gõ “50” cho “fifteen”.","Ca đầu đúng; ca sau sai."],
+["Unit","P1","Anh-Anh và Anh-Mỹ","Gõ “color” cho “colour”.","Tính là đúng."],
+["Unit","P1","Gạch nối","Gõ “well known” cho “well-known”.","Tính là đúng."],
+["Unit","P1","Thừa từ ở cuối","Đáp án “I like it”, gõ “I like it very much”.","Câu chưa đúng; báo thừa từ."],
+["Unit","P1","Ô trống và khoảng trắng thừa","Gõ chuỗi rỗng; gõ “  today   is ”.","Rỗng: không chấm, nhắc gõ. Khoảng trắng thừa: bỏ qua khi so."],
+["Unit","P1","Cách viết riêng của câu","Thêm alt_texts “going to” cho câu có “gonna”, gõ “going to”.","Tính là đúng."],
+["Hiệu năng","P1","Tốc độ và độ phủ","Chạy bộ test và benchmark.","≥ 50 ca pass, coverage ≥ 95%, câu 40 từ chấm dưới 5 ms."],
+["Unit","P0","Lõi không phụ thuộc ngôn ngữ","Chạy bộ test lõi với một pack giả chấm theo ký tự.","Lõi chấm đúng mà không phải sửa code lõi; code lõi không chứa quy tắc riêng của tiếng Anh."],
+["Unit","P1","Chuẩn hoá Unicode","Đáp án “café” (é dựng sẵn), gõ “café” (e + dấu kết hợp); gõ “ＡＢＣ” full-width cho “ABC”.","Cả hai tính là đúng."]]},
+
+{id:"E3",ph:"MVP",n:"Player audio theo câu",f:"F4",d:"Phát đúng đoạn của từng câu trong 1 file audio, đổi tốc độ không méo giọng, hỗ trợ bài video YouTube.",
+t:[["Phát theo đoạn start/end","Dev",1,["Tua đến start − 150 ms, dừng ở end + 150 ms","Chống phát chồng khi bấm liên tục","Sự kiện: play, ended, replay"]],
+["Tốc độ và tự lặp","Dev",1,["playbackRate 0.5–2x, giữ cao độ","Tự lặp và khoảng nghỉ cấu hình được","Nhớ tốc độ dùng lần cuối"]],
+["Tải trước và iOS","Dev",0.5,["Tải file của bài khi mở","Mở khoá audio ở lần chạm đầu trên iOS Safari","Trạng thái đang tải và lỗi mạng"]],
+["Adapter YouTube","Dev",1.5,["YouTube IFrame Player API","seekTo và dừng theo mốc câu","Cùng giao diện lập trình với player audio"]]],
+tc:[["Thủ công","P0","Phát đúng đoạn","Phát câu 3 của bài mẫu, ghi lại currentTime lúc bắt đầu và dừng.","Bắt đầu trong khoảng start − 150 ms, dừng trong khoảng end + 150 ms, sai số ≤ 50 ms."],
+["Thủ công","P0","Đổi tốc độ không méo giọng","Phát cùng câu ở 1x rồi 0.5x.","Ở 0.5x giọng không trầm xuống; thời lượng khoảng gấp đôi."],
+["Thủ công","P1","Tự lặp","Bật tự lặp, khoảng nghỉ 1 giây.","Câu lặp lại, nghỉ 1 giây giữa các lần; dừng khi tắt hoặc khi câu đã đúng."],
+["Thủ công","P0","iOS Safari","Mở bài trên iPhone, chạm ▶ lần đầu, rồi làm sang câu 2.","Lần chạm đầu phát được; các câu sau tự phát."],
+["Hiệu năng","P1","Mạng chậm","Giả lập Fast 3G, mở bài.","Hiện trạng thái đang tải; không phát nhầm câu khi file chưa tải xong."],
+["Thủ công","P1","Bài video","Mở bài YouTube, phát câu 2, đổi tốc độ 0.75x.","Video phát đúng đoạn câu 2 và tự dừng; tốc độ áp dụng cho video."],
+["Thủ công","P1","Bấm nghe lại dồn dập","Bấm nghe lại 10 lần thật nhanh.","Chỉ một luồng âm thanh; không chồng tiếng."]]},
+
+{id:"E4",ph:"MVP",n:"Màn chép chính tả",f:"F2, F5, F6",td:1.5,d:"Màn lõi: nghe, gõ, kiểm tra, gợi ý, xem đáp án, phím tắt, transcript, tổng kết, bản mobile và khả năng tiếp cận.",
+t:[["Bố cục desktop và luồng câu","Dev",1.5,["Thanh trên: breadcrumb (Lộ trình hoặc Thư viện), level, tiến độ x/y","Cột trái: danh sách câu, câu đã làm hiện chữ; cột phải: player, ô nhập, hàng nút","Điều hướng câu trước và sau"],"E0"],
+["5 trạng thái của câu","Dev",1.5,["Chưa làm, gần đúng, sai, đúng, đã xem đáp án","Hiện từ đúng, che *, gạch chân từ sai trong ô nhập","Tự sang câu sau 0,8 giây khi đúng"]],
+["Gợi ý, xem đáp án, bỏ qua","Dev",1,["Tab: điền thêm 1 từ","Xem đáp án: đánh dấu và đưa vào hàng đợi ôn","Ghi attempts: số gợi ý, số lần nghe lại, đã xem đáp án"]],
+["Phím tắt và Cài đặt","Dev",1.5,["Bảng phím tắt mở bằng ?","Cài đặt: phím nghe lại, phát/dừng, tự lặp, khoảng nghỉ, cỡ chữ","Lưu cài đặt ở máy, đồng bộ khi đăng nhập"]],
+["Transcript và màn tổng kết","Dev",2,["Tab transcript: bấm câu để phát, tô câu đã sai","Tổng kết: % chính xác, thời gian, số lần nghe lại","Nút ôn câu sai và bài tiếp theo"]],
+["Bản mobile","Dev",1,["Thanh nút dính đáy, nằm trên bàn phím ảo","Chip tốc độ, nút phát lớn","Tắt autocorrect, autocapitalize, spellcheck ở ô nhập"]],
+["Bộ gõ IME và ký tự có dấu","Dev",1,["Không chấm, không nhận Enter khi đang soạn chữ (compositionstart → compositionend)","Phím tắt không đụng phím mà IME dùng","Thanh ký tự có dấu lấy theo pack (é, ñ, ü…), ẩn với tiếng Anh"]],
+["Chế độ tập trung","Dev",0.5,["Nút bật tắt trên thanh trên và phím tắt F (khi không gõ trong ô nhập)","Ẩn danh sách câu và transcript, chỉ còn audio, ô nhập, kết quả","Nhớ lựa chọn cho các bài sau"]],
+["Khả năng tiếp cận","Dev",1,["aria-live cho kết quả chấm","Đưa focus về ô nhập sau mỗi thao tác","Kiểm bằng axe-core, NVDA, VoiceOver"]]],
+tc:[["E2E","P0","Mở bài sẵn sàng gõ","Mở một bài (đã từng chạm trang trước đó).","Con trỏ nằm trong ô nhập; câu 1 tự phát."],
+["E2E","P0","Câu đúng","Gõ đúng câu 1, nhấn Enter.","Hiện trạng thái đúng; sau 0,8 giây sang câu 2; tiến độ thành 2/N."],
+["E2E","P0","Câu sai","Gõ sai từ thứ 3, nhấn Enter.","Hiện 2 từ đầu, từ 3 được gạch chân trong ô nhập, phần sau che *; chữ đã gõ không bị xoá."],
+["E2E","P1","Gợi ý 1 từ","Ô trống, nhấn Tab hai lần.","Ô nhập có đúng 2 từ đầu của đáp án; số gợi ý ghi là 2."],
+["E2E","P0","Xem đáp án","Bấm Xem đáp án ở một câu.","Hiện cả câu; câu đánh dấu “đã xem”; khi đã đăng nhập, câu có trong hàng đợi ôn."],
+["E2E","P1","Bỏ qua","Bấm Bỏ qua.","Sang câu sau; câu bị bỏ tính là chưa xong trong tổng kết."],
+["E2E","P0","Phím tắt mặc định","Dùng Ctrl, `, Ctrl+→, ? khi đang gõ.","Nghe lại, phát/dừng, sang câu sau, mở bảng phím tắt; không chèn ký tự lạ vào ô nhập."],
+["E2E","P1","Đổi phím tắt","Đổi phím nghe lại sang Shift trong Cài đặt, tải lại trang.","Shift nghe lại; cài đặt còn sau khi tải lại."],
+["Thủ công","P1","Transcript","Làm xong bài, mở tab transcript, bấm câu 5.","Phát câu 5; các câu từng sai được tô."],
+["Thủ công","P1","Tổng kết khớp dữ liệu","Làm 1 bài 5 câu, ghi tay số lần nghe lại và câu sai.","Số liệu ở màn tổng kết khớp với ghi tay."],
+["Thủ công","P0","Mobile 375 px","Làm 3 câu trên iPhone Safari và Chrome Android.","Thanh nút nằm trên bàn phím ảo; ô nhập không bị che; không cuộn ngang."],
+["Thủ công","P1","Bàn phím điện thoại không tự sửa","Gõ “snwo” trên điện thoại.","Bàn phím không tự sửa thành chữ khác; ô nhập có autocorrect và spellcheck tắt."],
+["A11y","P0","Chỉ dùng bàn phím","Làm hết bài 5 câu, không dùng chuột.","Hoàn thành được; focus luôn nhìn thấy rõ."],
+["A11y","P0","Trình đọc màn hình","Bật NVDA hoặc VoiceOver, kiểm một câu sai.","Kết quả chấm được đọc lên; mọi nút có tên đọc được."],
+["A11y","P1","Quét tự động","Chạy axe-core trên màn chép chính tả.","Không lỗi mức serious hoặc critical."],
+["A11y","P2","Giảm chuyển động","Bật prefers-reduced-motion, làm đúng một câu.","Không có hiệu ứng ăn mừng."],
+["E2E","P1","Quay lại bài đang dở","Làm đến câu 4, đóng tab, mở lại bài.","Tiếp tục ở câu 4."],
+["E2E","P0","Bộ gõ IME","Gõ bằng Telex tiếng Việt hoặc IME tiếng Nhật; nhấn Enter để chốt chữ khi đang soạn.","Enter lúc đang soạn chỉ chốt chữ, không gửi chấm; Enter sau đó mới chấm."],
+["Thủ công","P1","Giao diện tiếng Anh không vỡ","Chuyển giao diện sang en, làm 3 câu trên desktop và mobile.","Không chữ nào tràn nút hay bị cắt; mọi nhãn đã dịch."],
+["E2E","P1","Chế độ tập trung","Bật chế độ tập trung, làm 2 câu, mở bài khác.","Danh sách câu bị ẩn, vẫn nghe, gõ, chấm bình thường; bài sau vẫn ở chế độ tập trung; tắt thì danh sách hiện lại."],
+["Thủ công","P0","Kết quả chấm ở chế độ tối","Đặt giao diện Tối, gõ một câu có từ đúng, gần đúng và sai.","Ba trạng thái phân biệt rõ bằng màu và icon; chữ trong chip đạt tương phản ≥ 4.5:1."]]},
+
+{id:"E5",ph:"MVP",n:"Lộ trình, thư viện và danh mục bài",f:"F1",d:"Trang chủ hai tab: Lộ trình (học theo chặng) và Thư viện (chủ đề, danh sách bài có lọc và tìm kiếm), khối Học tiếp, SEO.",
+t:[["Trang chủ đề","Dev",1,["Card: ảnh, level, số bài, % hoàn thành","ISR, tạo lại trang khi xuất bản bài"]],
+["Danh sách bài","Dev",1.5,["Chia section 20 bài","Lọc level A1–C2","Tìm không cần dấu: tuyet ↔ tuyết"]],
+["Trang chủ hai tab và Học tiếp","Dev",1.5,["Tab Lộ trình và tab Thư viện, nhớ tab dùng lần cuối","Khối Học tiếp lấy bài làm gần nhất từ cả hai tab","Mục tiêu ngày, chuỗi ngày học và số câu cần ôn hiện chung cho cả hai tab"]],
+["Lộ trình theo chặng","Dev",2,["Bảng paths và path_units: mỗi ngôn ngữ học, mỗi level một lộ trình gồm các chặng, mỗi chặng 10–15 bài theo thứ tự","Giao diện tổ ong: ô đã xong, đang học, chưa mở; mobile hiện danh sách dọc","Mở chặng sau khi xong 80% bài của chặng trước; bài trong lộ trình vẫn mở được từ thư viện"]],
+["Chọn ngôn ngữ học","Dev",1,["Bộ chọn ngôn ngữ đang học: giai đoạn đầu chỉ tiếng Anh, ngôn ngữ khác ghi “sắp có”","Danh mục và bộ lọc level theo target_lang và thang cấp độ của ngôn ngữ đó","Tên, mô tả chủ đề theo ui_locale; thiếu thì dùng tiếng Anh"]],
+["SEO","Dev",0.5,["Metadata, ảnh OG theo locale","hreflang giữa các bản giao diện","sitemap.xml chia theo locale, JSON-LD Course"]]],
+tc:[["E2E","P0","Chỉ hiện nội dung đã xuất bản","Tạo 1 chủ đề nháp và 1 chủ đề xuất bản.","Trang chủ đề chỉ hiện chủ đề đã xuất bản."],
+["E2E","P1","Lọc level","Chọn B1.","Chỉ còn bài level B1."],
+["E2E","P1","Tìm kiếm không dấu","Tìm “tuyet” và “SNOW”.","Ra bài có “Tuyết” và “snow” trong tiêu đề."],
+["E2E","P1","% hoàn thành","Làm 10/20 câu của một bài.","Card bài hiện 50%."],
+["E2E","P0","Học tiếp","Làm dở một bài, quay về trang chủ, bấm Học tiếp.","Mở đúng bài và đúng câu đang dở."],
+["Hiệu năng","P1","SEO","Chạy Lighthouse cho trang chủ đề và trang bài.","SEO ≥ 95; mỗi trang có title và description riêng; sitemap liệt kê mọi bài đã xuất bản."],
+["Thủ công","P2","Tìm bài nhanh","Từ trang chủ, mở một bài chỉ định.","Không quá 3 lần chạm."],
+["E2E","P0","URL theo ngôn ngữ","Mở /vi/learn/en/… và /en/learn/en/… của cùng một bài.","Cùng bài và cùng nội dung; giao diện khác ngôn ngữ."],
+["Thủ công","P1","hreflang và sitemap","Xem mã nguồn trang bài và sitemap.xml.","Mỗi trang có hreflang trỏ sang các bản giao diện khác; sitemap chia theo locale."],
+["E2E","P1","Thiếu bản dịch tên chủ đề","Xoá bản dịch tiếng Việt của một chủ đề.","Trang hiện tên tiếng Anh thay thế, không trống, không lỗi."],
+["E2E","P0","Chuyển tab Lộ trình và Thư viện","Mở trang chủ, chuyển sang Thư viện, tải lại trang; rồi chuyển về Lộ trình.","Nội dung đổi theo tab; sau khi tải lại vẫn ở tab dùng lần cuối; không tải lại toàn trang khi đổi tab."],
+["E2E","P0","Mở chặng tiếp theo","Seed chặng 1 có 10 bài; làm xong 7 bài, rồi bài thứ 8.","Sau 7 bài chặng 2 vẫn khoá; sau bài thứ 8 (80%) chặng 2 mở; ô bài cập nhật trạng thái đúng."],
+["E2E","P1","Học tiếp từ cả hai nơi","Làm dở một bài trong lộ trình, rồi làm dở một bài khác trong thư viện.","Khối Học tiếp trỏ đúng bài làm gần nhất (bài thư viện), mở đúng câu đang dở."],
+["E2E","P1","Bài thư viện cũng thuộc lộ trình","Làm xong từ thư viện một bài nằm trong lộ trình.","Ô của bài đó trong tab Lộ trình hiện đã xong."],
+["Thủ công","P1","Lộ trình trên mobile","Mở tab Lộ trình ở 375 px.","Hiện danh sách dọc, không cuộn ngang; ô đang học nằm trong màn hình đầu tiên."]]},
+
+{id:"E6",ph:"MVP",n:"Tài khoản và tiến độ",f:"F7, F8",d:"Đăng nhập Google và magic link, học không cần đăng ký, gộp tiến độ khách vào tài khoản, đồng bộ nhiều thiết bị.",
+t:[["Đăng nhập","Dev",1,["Google OAuth","Magic link qua email, nội dung email theo ui_locale","Trang hồ sơ: tên, avatar, ngôn ngữ giao diện, ngôn ngữ bản dịch, mục tiêu, giao diện sáng / tối","Lựa chọn giao diện và chế độ tập trung lưu theo tài khoản"]],
+["Hồ sơ nhiều ngôn ngữ học","Dev",1,["Bảng user_languages: level riêng cho từng ngôn ngữ","Tiến độ và Học tiếp tách theo ngôn ngữ đang học","Lúc đăng ký: gợi ý ngôn ngữ giao diện và bản dịch từ trình duyệt"]],
+["Chế độ khách","Dev",1,["Lưu tiến độ và cài đặt ở localStorage","Banner nhắc đăng ký, tắt được"]],
+["Gộp tiến độ khách vào tài khoản","Dev",1,["Gộp ở lần đăng nhập đầu","Trùng bài: giữ bản tiến xa hơn","Dọn localStorage sau khi gộp"]],
+["API tiến độ và bảo mật","Dev",1.5,["Lưu tiến độ sau mỗi câu (gộp nhiều lần ghi)","Row Level Security cho mọi bảng của người dùng","Đồng bộ nhiều thiết bị"]]],
+tc:[["E2E","P0","Đăng nhập Google","Từ trang một bài, bấm đăng nhập Google.","Đăng nhập xong quay về đúng bài đó."],
+["Thủ công","P1","Magic link","Gửi magic link, mở link 2 lần.","Lần 1 đăng nhập được; lần 2 báo link đã dùng."],
+["E2E","P0","Học không cần tài khoản","Chưa đăng nhập, làm hết 1 bài.","Làm được; có banner nhắc nhẹ, tắt được."],
+["E2E","P0","Gộp tiến độ khách","Khách làm dở 2 bài, rồi đăng ký.","Tài khoản có tiến độ 2 bài; localStorage đã dọn."],
+["E2E","P1","Trùng tiến độ","Tài khoản có bài A ở câu 3; khách làm bài A đến câu 7 rồi đăng nhập.","Bài A giữ câu 7."],
+["Thủ công","P0","Nhiều thiết bị","Làm đến câu 5 trên máy tính, mở bài trên điện thoại.","Điện thoại tiếp tục ở câu 5."],
+["Bảo mật","P0","Không đọc được dữ liệu người khác","Dùng token user A gọi API đọc tiến độ user B.","Bị từ chối hoặc trả rỗng."],
+["E2E","P1","Đăng xuất","Đăng xuất.","Không còn dữ liệu cá nhân trên trang; tải lại vẫn là khách."],
+["E2E","P1","Nhớ ngôn ngữ giao diện","Đổi giao diện sang en, rồi đăng nhập trên máy khác.","Máy khác mở bằng giao diện en."],
+["E2E","P1","Nhớ giao diện tối","Chọn Tối khi đã đăng nhập, rồi đăng nhập trên máy khác đang để chế độ sáng.","Máy khác mở bằng giao diện tối; khách chưa đăng nhập thì theo lựa chọn lưu trên trình duyệt."],
+["E2E","P1","Level riêng theo ngôn ngữ","Seed thêm một ngôn ngữ học thứ hai cho tài khoản test.","Level, tiến độ và Học tiếp của hai ngôn ngữ độc lập nhau."]]},
+
+{id:"E7",ph:"MVP",n:"Quản trị nội dung",f:"F9",d:"Upload audio, AI tách câu tự động, chỉnh câu trên sóng âm, xuất bản. Mục tiêu: tạo 1 bài 3 phút trong dưới 10 phút.",
+t:[["Upload audio","Dev",1,["Presigned URL lên Cloudflare R2","Kiểm định dạng, dung lượng tối đa 200 MB","Thanh tiến độ upload"]],
+["Worker tách câu","Dev",3,["Docker: ffmpeg + WhisperX","Chuẩn hoá mp3 64 kbps mono","Nhận tham số ngôn ngữ; quy tắc tách câu lấy từ LanguagePack","Tách theo dấu câu và khoảng lặng > 300 ms; câu > 20 từ tách ở dấu phẩy"]],
+["Hàng đợi job","Dev",1,["Trạng thái: chờ → đang xử lý → xong hoặc lỗi","Chạy lại job lỗi, ghi lý do"]],
+["Trình chỉnh câu trên sóng âm","Dev",2.5,["wavesurfer.js: mỗi câu là 1 vùng kéo thả","Sửa chữ, cách viết tương đương, bản dịch","Tách, gộp câu và hoàn tác"]],
+["Xuất bản và phân quyền","Dev",1,["Chọn ngôn ngữ, thang cấp độ, giọng (accent) cho bài","Ước lượng level từ danh sách từ theo cấp độ và tốc độ nói","Bản dịch câu theo nhiều locale: AI dịch nháp, người duyệt","Nháp và xuất bản; chỉ admin vào được /admin"]]],
+tc:[["E2E","P0","Upload file lớn","Upload mp3 50 MB.","Lên R2 thành công, thanh tiến độ chạy đến 100%."],
+["E2E","P1","Từ chối file sai","Upload file .pdf và mp3 300 MB.","Cả hai bị từ chối, có thông báo rõ lý do."],
+["Thủ công","P0","Tách câu đủ nhanh","Chạy job cho audio 3 phút.","Xong dưới 5 phút; trạng thái chuyển đúng thứ tự."],
+["Thủ công","P0","Chất lượng tách câu","Kiểm kết quả job ở trên.","Không câu nào quá 20 từ; mốc thời gian không chồng nhau; phủ ≥ 95% phần có tiếng."],
+["E2E","P0","Chỉnh câu","Kéo mép một vùng, nghe thử, sửa chữ, lưu, rồi hoàn tác.","Start/end cập nhật, nghe đúng đoạn mới; lưu được; hoàn tác trả về bản trước."],
+["E2E","P1","Tách và gộp câu","Tách câu 4 làm đôi, gộp câu 7 với câu 8.","Thứ tự câu đánh lại liên tục, không trùng."],
+["E2E","P0","Xuất bản","Bấm Xuất bản.","Bài hiện trong danh mục trong vòng 60 giây."],
+["Bảo mật","P0","Chặn người không phải admin","Tài khoản thường mở /admin và gọi API admin.","Bị từ chối (403)."],
+["Thủ công","P1","Job lỗi","Upload file audio hỏng.","Job báo lỗi kèm lý do; bấm chạy lại được."],
+["Thủ công","P1","Đủ nhanh để làm nội dung","Người làm nội dung tạo 3 bài 3 phút, bấm giờ.","Trung bình dưới 10 phút một bài."],
+["E2E","P1","Bản dịch theo người học","Thêm bản dịch vi và en cho một câu; mở bằng 2 tài khoản có ngôn ngữ bản dịch khác nhau.","Tài khoản vi thấy bản vi, tài khoản en thấy bản en."],
+["Thủ công","P2","Pipeline chạy với ngôn ngữ khác","Upload một audio tiếng Tây Ban Nha ngắn, chọn ngôn ngữ es.","Job chạy với ngôn ngữ es và ra câu có mốc thời gian; không lỗi do ngôn ngữ."]]},
+
+{id:"E8",ph:"MVP",n:"Nội dung và ra mắt MVP",f:"Ra mắt",at:false,d:"40 bài đầu tiên, kiểm thử toàn luồng, hiệu năng, bug bash và mở beta.",
+t:[["Kịch bản và thu âm 40 bài A1–B1","Nội dung",10,["Mỗi bài 15–25 câu, dài 1–3 phút","Giọng Mỹ và Anh, tốc độ hợp level","Ghi nguồn và giấy phép từng bài"],"E0"],
+["Nhập 40 bài vào trang quản trị và duyệt","Nội dung",6,["Chỉnh mốc câu, bản dịch","Sắp 40 bài vào lộ trình A1–B1: mỗi level 1 chặng trở lên, thứ tự từ dễ đến khó","Người thứ hai làm thử hết từng bài"],"E7"],
+["E2E Playwright cho luồng chính","Dev",1.5,["Khách → bài → đăng ký → hoàn thành","Chạy Chromium, WebKit, Firefox trong CI"]],
+["Hiệu năng","Dev",1,["Lighthouse mobile cho màn chép chính tả","Tối ưu ảnh, font, bundle"]],
+["Bug bash và test chéo","Dev",2,["3–5 người dùng thử một buổi","Phân loại lỗi P0, P1, P2"]],
+["Chạy ticket test E8 và sửa lỗi","Dev",1,["Chạy hết test case của E8","Sửa lỗi P0 trước ngày ra mắt"]],
+["Dự phòng phát sinh MVP","Dev",4,["Khoảng 10% thời gian MVP cho việc phát sinh"]],
+["Ra mắt beta 50–100 người","Dev",0.5,["Mở đăng ký, gửi link cho nhóm học","Theo dõi Sentry và PostHog trong 72 giờ"],"E8.2"]],
+tc:[["E2E","P0","Toàn luồng trên 3 trình duyệt","Playwright: khách → chọn bài → làm 3 câu → đăng ký → làm hết bài → tổng kết.","Pass trên Chromium, WebKit, Firefox."],
+["Hiệu năng","P0","Tốc độ trên mobile","Lighthouse mobile cho màn chép chính tả.","Performance ≥ 85, Accessibility ≥ 95, LCP dưới 2,5 giây trên 4G."],
+["Thủ công","P0","Nội dung đủ và sạch","Rà 40 bài.","Đủ 40 bài A1–B1 đã xuất bản; mỗi bài có người thứ hai làm thử; không câu nào bị cắt mất âm; mỗi bài nằm trong một chặng lộ trình và tìm được trong thư viện."],
+["Thủ công","P0","Không còn lỗi chặn","Xem danh sách bug.","Không còn bug P0 hoặc P1 mở."],
+["Thủ công","P1","Ổn định khi beta","Xem Sentry sau 3 ngày beta.","Tỉ lệ phiên không lỗi ≥ 99%."],
+["Thủ công","P1","Đo được funnel","Làm 1 bài, xem PostHog.","Có đủ sự kiện lesson_open, segment_check, lesson_complete."]]},
+
+{id:"E9",ph:"v1.1",n:"Sổ lỗi cá nhân",f:"F10",d:"Căn chỉnh câu gõ với đáp án để bắt thiếu hoặc thừa từ, phân loại lỗi tự động và trang Sổ lỗi.",
+t:[["Căn chỉnh chuỗi theo từ","Dev",1.5,["Needleman–Wunsch ở mức từ","Bắt thiếu và thừa từ giữa câu","20 unit test"]],
+["Phân loại lỗi tự động","Dev",1,["Âm cuối, số, từ chức năng, đồng âm, khác","Bảng từ đồng âm phổ biến"]],
+["Lưu lỗi và API","Dev",1,["Bảng mistakes, gộp theo cặp từ","API đọc sổ lỗi của mình"]],
+["Trang Sổ lỗi","Dev",1.5,["Top 10 cặp lỗi","Biểu đồ theo nhóm lỗi","Bấm cặp lỗi để nghe các câu liên quan"]]],
+tc:[["Unit","P0","Thiếu một từ giữa câu","Đáp án “I want to go home”, gõ “I want go home”.","Báo thiếu “to”; “go home” vẫn tính đúng."],
+["Unit","P0","Phân loại lỗi","Các cặp: walked/walk, fifteen/fifty, there/their, can't/can.","Lần lượt: âm cuối, số, đồng âm, từ chức năng."],
+["Unit","P1","Gộp lỗi lặp","Sai cùng cặp 3 lần.","Một dòng duy nhất, đếm là 3."],
+["E2E","P1","Trang Sổ lỗi","Mở Sổ lỗi sau khi làm vài bài, bấm một cặp lỗi.","Thấy top lỗi và biểu đồ; bấm cặp lỗi thì phát các câu chứa nó."],
+["E2E","P2","Tổng kết gợi ý lỗi","Làm xong bài có nhiều lỗi âm cuối.","Màn tổng kết ghi “Bạn hay sai: âm cuối”."]]},
+
+{id:"E10",ph:"v1.1",n:"Ôn tập theo lịch",f:"F11",d:"Câu sai hoặc đã xem đáp án quay lại để ôn theo thuật toán FSRS.",
+t:[["Tích hợp ts-fsrs","Dev",1,["Tạo thẻ ôn khi sai hoặc xem đáp án","Cập nhật lịch theo kết quả ôn"]],
+["API hàng đợi ôn","Dev",1,["Câu đến hạn theo múi giờ người dùng","Trộn câu từ nhiều bài"]],
+["Màn phiên ôn tập","Dev",1.5,["Dùng lại màn chép chính tả","Cuối phiên: số câu nhớ và quên"]],
+["Nhắc ôn ở trang chủ","Dev",0.5,["Khối “Ôn tập hôm nay: N câu”"]]],
+tc:[["Unit","P0","Lịch ôn","Sai một câu hôm nay; ngày mai ôn đúng.","Đến hạn ngày mai; sau khi đúng, lần ôn tiếp theo xa hơn 1 ngày."],
+["E2E","P0","Xem đáp án vào hàng đợi","Xem đáp án một câu.","Câu có trong hàng đợi ôn."],
+["E2E","P1","Đếm đúng theo giờ Việt Nam","Có 3 câu đến hạn hôm nay theo giờ Việt Nam.","Trang chủ ghi “Ôn tập hôm nay: 3 câu”, kể cả khi giờ UTC đã sang ngày khác."],
+["E2E","P1","Phiên ôn nhiều bài","Ôn khi hàng đợi có câu từ 3 bài.","Mỗi câu phát đúng audio của bài nó."],
+["E2E","P2","Hết câu cần ôn","Ôn hết hàng đợi.","Hiện màn hoàn thành, không lỗi."]]},
+
+{id:"E11",ph:"v1.1",n:"Streak, XP và bảng xếp hạng",f:"F12, F13",d:"Ghi phút học thật, streak có đóng băng, heatmap, XP tính ở server và bảng xếp hạng tuần.",
+t:[["Ghi nhận phút học","Dev",1,["Bảng daily_activity","Không tính khi hơn 2 phút không thao tác"]],
+["Streak và đóng băng","Dev",1,["Theo ngày giờ Việt Nam","1 lần đóng băng mỗi tuần"]],
+["Heatmap 365 ngày","Dev",1,["Hiện ở trang hồ sơ"]],
+["XP và bảng xếp hạng tuần","Dev",1.5,["XP tính ở server theo câu đúng và độ khó","Bảng chung và bảng theo từng ngôn ngữ học","Reset thứ Hai 00:00 theo giờ của người xem","Chế độ ẩn danh"]]],
+tc:[["E2E","P0","Tăng và mất streak","Học đủ mục tiêu ngày; hôm sau không học (không còn đóng băng).","Streak +1 ngày đầu; về 0 sau 00:00 giờ Việt Nam ngày kế."],
+["E2E","P1","Đóng băng","Bỏ học 1 ngày khi còn lượt đóng băng.","Streak giữ nguyên; lượt đóng băng của tuần về 0."],
+["Unit","P1","Không tính treo máy","Mở bài, để yên 30 phút.","Không cộng phút học."],
+["Bảo mật","P0","XP không gian lận được","Gọi API gửi XP giả.","Bị từ chối; XP chỉ tăng qua chấm ở server."],
+["E2E","P1","Bảng xếp hạng","Bật ẩn danh, xem bảng; chờ qua thứ Hai 00:00.","Tên hiện là “Học viên ẩn danh”; bảng reset đúng giờ."],
+["E2E","P2","Heatmap","So heatmap với dữ liệu daily_activity.","Khớp từng ngày."],
+["E2E","P2","Xếp hạng theo ngôn ngữ","Mở tab tiếng Anh trên bảng xếp hạng.","Chỉ tính XP từ bài tiếng Anh."],
+["E2E","P1","Bài thư viện cũng tính chuỗi ngày","Trong một ngày chỉ làm bài từ thư viện, đủ mục tiêu ngày.","Chuỗi ngày học tăng 1 như khi học theo lộ trình; XP và phút học được cộng."]]},
+
+{id:"E12",ph:"v1.1",n:"Kiểm tra trình độ",f:"F14",d:"10 câu trong khoảng 3 phút để gợi ý level và bài phù hợp.",
+t:[["Soạn 10 câu kiểm tra","Nội dung",1.5,["Trải đều A1–C1","Có audio và cách viết tương đương","Dữ liệu cho phép mỗi ngôn ngữ học một bộ câu riêng"]],
+["Luồng kiểm tra","Dev",1.5,["Mời làm ở lần vào đầu, cho bỏ qua","Tiến trình 10 câu"]],
+["Chấm ra level","Dev",1,["Quy tắc điểm → level","Lưu level, đặt bộ lọc mặc định"]]],
+tc:[["E2E","P0","Gợi ý level hợp lý","Làm 1 lượt đúng hết và 1 lượt sai hết.","Hai lượt cho hai level khác nhau rõ (vd C1 và A1)."],
+["E2E","P1","Bỏ qua được","Bấm Bỏ qua ở câu 1.","Vào học bình thường."],
+["E2E","P1","Áp dụng kết quả","Làm xong kiểm tra, mở danh sách bài.","Bộ lọc mặc định theo level vừa có."]]},
+
+{id:"E13",ph:"v1.1",n:"PWA và học offline",f:"F15",d:"Cài app lên màn hình điện thoại, tải bài để học khi không có mạng và đồng bộ lại sau.",
+t:[["Manifest và service worker","Dev",1,["Icon, màn chờ, cài đặt được","Báo khi có phiên bản mới"]],
+["Tải bài để học offline","Dev",1.5,["Lưu audio và câu vào bộ nhớ trình duyệt","Quản lý dung lượng đã tải"]],
+["Đồng bộ kết quả offline","Dev",1,["Hàng đợi attempts, gửi lại khi có mạng","Chống trùng bằng id tạo ở client"]],
+["Dự phòng phát sinh v1.1","Dev",3,["Khoảng 15% thời gian v1.1"]]],
+tc:[["Thủ công","P0","Cài được","Cài lên Android và iOS.","Có icon ngoài màn hình; mở toàn màn hình."],
+["Thủ công","P0","Học offline","Tải 1 bài, bật chế độ máy bay, làm hết bài.","Làm được hết bài."],
+["Thủ công","P0","Đồng bộ không trùng","Tắt chế độ máy bay sau khi làm offline.","Kết quả lên server một lần, không trùng."],
+["Thủ công","P2","Có bản mới","Deploy bản mới khi app đang mở.","Hiện “Có phiên bản mới, tải lại”."]]},
+
+{id:"E14",ph:"v2",n:"Shadowing chấm phát âm",f:"F16",d:"Ghi âm người học đọc lại câu, chấm phát âm từng từ, có giới hạn chi phí.",
+t:[["Ghi âm trên trình duyệt","Dev",1,["MediaRecorder, tối đa 15 giây","Xin quyền mic, xử lý khi bị từ chối"]],
+["Proxy chấm phát âm","Dev",1.5,["Azure Pronunciation Assessment","Không lưu file ghi âm sau khi chấm"]],
+["Hiển thị điểm từng từ","Dev",1.5,["Màu kèm icon và chữ","Nghe lại bản ghi của mình"]],
+["Giới hạn chi phí","Dev",0.5,["Quota lượt mỗi ngày theo gói","Cảnh báo khi chi phí vượt ngưỡng"]]],
+tc:[["Thủ công","P0","Từ chối quyền mic","Bấm ghi âm, chọn Không cho phép.","Có hướng dẫn bật lại quyền; app không lỗi."],
+["Thủ công","P0","Chấm có ý nghĩa","Đọc đúng câu; rồi đọc một câu khác hẳn.","Lần 1: ≥ 80% từ đạt; lần 2: đa số từ không đạt."],
+["Thủ công","P1","Giới hạn độ dài","Ghi âm liên tục 20 giây.","Tự dừng ở 15 giây."],
+["E2E","P1","Hết lượt trong ngày","Dùng hết lượt miễn phí.","Báo hết lượt; không gọi API chấm."],
+["Bảo mật","P0","Không giữ ghi âm","Chấm xong, kiểm storage và log.","Không còn file ghi âm trên server."]]},
+
+{id:"E15",ph:"v2",n:"Tự tạo bài",f:"F17",d:"Người dùng tải audio của mình hoặc dán link YouTube để có bài riêng tư.",
+t:[["Upload của người dùng","Dev",1,["Giới hạn số bài mỗi tháng theo gói","Dùng lại pipeline tách câu"]],
+["Bài riêng tư","Dev",1.5,["owner_id và Row Level Security","Xoá bài xoá luôn audio và câu"]],
+["Bài từ link YouTube","Dev",1.5,["Chỉ nhúng iframe","Người dùng dán transcript hoặc đặt mốc câu"]],
+["Trình chỉnh câu rút gọn","Dev",1.5,["Dùng lại editor quản trị, ẩn phần nâng cao"]]],
+tc:[["E2E","P0","Bài riêng tư","Upload audio 10 phút.","Thành bài chỉ chủ sở hữu thấy."],
+["Bảo mật","P0","Người khác không vào được","User B mở URL bài riêng của user A.","Trả 404."],
+["Thủ công","P0","YouTube chỉ nhúng","Tạo bài từ link YouTube, kiểm storage.","Video phát qua iframe; không có file video lưu trên server."],
+["E2E","P1","Vượt giới hạn","Gói miễn phí tạo bài thứ 4 trong tháng.","Bị chặn, có thông báo và gợi ý nâng cấp."],
+["E2E","P1","Xoá bài","Xoá một bài tự tạo.","Audio trên R2 và các câu đều bị xoá."]]},
+
+{id:"E16",ph:"v2",n:"AI giải thích lỗi",f:"F18",d:"Nút “Vì sao mình nghe sai?” giải thích ngắn bằng tiếng Việt: nối âm, nuốt âm, đồng âm.",
+t:[["Endpoint giải thích lỗi","Dev",1,["Claude Haiku 5.5, trả lời bằng ngôn ngữ bản dịch của người học, tối đa 80 từ","Đầu vào: ngôn ngữ đang học, câu đúng, câu đã gõ, từ sai"]],
+["Cache và giới hạn","Dev",1,["Cache theo cặp từ đúng và từ sai","20 lượt mỗi ngày cho gói miễn phí"]],
+["Giao diện","Dev",0.5,["Nút ở trạng thái sai","Trạng thái lỗi và thử lại"]]],
+tc:[["E2E","P0","Có giải thích","Bấm nút ở một câu sai, lần lượt với tài khoản có ngôn ngữ bản dịch vi và en.","Giải thích đúng ngôn ngữ của từng tài khoản, tối đa 80 từ, hiện trong dưới 5 giây."],
+["Unit","P1","Dùng cache","Hỏi cùng một cặp lỗi lần 2.","Trả từ cache, không gọi API."],
+["E2E","P1","API lỗi","Giả lập API timeout.","Báo lỗi thân thiện, có nút thử lại."],
+["E2E","P1","Giới hạn ngày","Dùng lượt thứ 21 trong ngày.","Bị khoá đến hôm sau."],
+["Bảo mật","P0","Không chèn được HTML","Gõ “<img src=x onerror=alert(1)>” rồi hỏi giải thích.","Hiện nguyên văn dạng chữ; không chạy mã."]]},
+
+{id:"E17",ph:"v2",n:"Quiz từ vựng song ngữ",f:"F19",d:"Từ vựng rút từ chính các bài đã học, có dịch tiếng Việt, phát âm và tự điều chỉnh level.",
+t:[["Rút từ vựng từ bài học","Dev",1.5,["Gắn level CEFR","Câu ví dụ lấy từ chính bài"]],
+["Duyệt bản dịch (bắt đầu với tiếng Việt)","Nội dung",3,["Dịch nháp bằng AI, người duyệt lại","Lưu theo locale để thêm ngôn ngữ bản dịch sau"]],
+["Giao diện quiz","Dev",1.5,["4 lựa chọn và nút Không chắc","Hiện dịch câu, phát âm từng lựa chọn"]],
+["Tự điều chỉnh level","Dev",1,["Lên hoặc xuống level theo 10 câu gần nhất"]]],
+tc:[["E2E","P1","Đúng nguồn từ","Tạo tài khoản mới, học 2 bài, mở quiz.","Mọi từ hỏi đều có trong 2 bài đó."],
+["E2E","P0","Phản hồi khi chọn","Chọn một đáp án.","Tô đúng/sai kèm icon; hiện bản dịch câu; nút phát âm chạy."],
+["E2E","P1","Không chắc","Bấm Không chắc.","Hiện đáp án; từ tính là chưa thuộc."],
+["Unit","P1","Đổi level","Đúng 8/10 câu liên tiếp; rồi sai 6/10.","Lên một level; rồi xuống một level."]]},
+
+{id:"E18",ph:"v2",n:"Lớp học cho giáo viên",f:"F20",d:"Giáo viên tạo lớp, giao bài có hạn và xem tiến độ cùng lỗi chung của lớp.",
+t:[["Lớp và mã tham gia","Dev",1.5,["Tạo lớp, mã 6 ký tự","Vai trò giáo viên và học viên"]],
+["Giao bài có hạn","Dev",1,["Chọn bài, đặt hạn","Hiện ở trang chủ học viên"]],
+["Bảng điều khiển lớp","Dev",2,["% hoàn thành từng học viên","Lỗi chung của lớp"]]],
+tc:[["E2E","P0","Vào lớp bằng mã","Giáo viên tạo lớp; học viên nhập mã.","Học viên có trong danh sách lớp."],
+["E2E","P0","Giao bài","Giao 1 bài hạn 3 ngày.","Học viên thấy bài và hạn ở trang chủ."],
+["E2E","P1","Bảng điều khiển","Học viên làm bài; giáo viên mở bảng điều khiển.","% hoàn thành và lỗi chung khớp dữ liệu."],
+["Bảo mật","P0","Tách dữ liệu lớp","Giáo viên lớp B mở dữ liệu lớp A.","Bị từ chối."]]},
+
+{id:"E19",ph:"v2",n:"Gói Pro",f:"F21",d:"Thanh toán, quyền theo gói và paywall cho bài Pro.",
+t:[["Thanh toán","Dev",2,["Cổng thanh toán (Stripe hoặc cổng trong nước), chạy sandbox trước","Webhook xử lý trùng an toàn"]],
+["Quyền theo gói","Dev",1,["Bảng quyền theo gói","Hết hạn về gói miễn phí, giữ dữ liệu"]],
+["Paywall","Dev",1,["Bài Pro gợi ý bài miễn phí tương tự","Trang giá"]],
+["Dự phòng phát sinh v2","Dev",4,["Khoảng 15% thời gian v2"]]],
+tc:[["E2E","P0","Thanh toán sandbox","Thanh toán bằng thẻ test của cổng thanh toán.","Tài khoản lên Pro ngay sau khi thanh toán."],
+["Unit","P0","Webhook gửi lặp","Gửi cùng một webhook 2 lần.","Chỉ cộng gói 1 lần."],
+["E2E","P1","Hết hạn","Cho gói hết hạn.","Mất quyền Pro; tiến độ và sổ lỗi còn nguyên."],
+["E2E","P1","Paywall","Tài khoản miễn phí mở bài Pro.","Hiện paywall và gợi ý bài miễn phí tương tự."]]},
+
+{id:"E20",ph:"v3",n:"Ngôn ngữ học thứ hai: Latinh có dấu",f:"Tây Ban Nha hoặc Pháp",d:"Thêm ngôn ngữ học thứ hai bằng một LanguagePack mới, không sửa lõi chấm. Chọn ngôn ngữ theo dữ liệu người dùng.",
+t:[["Chọn ngôn ngữ thứ hai","Nội dung",2,["So nhu cầu Tây Ban Nha, Pháp, Đức theo khảo sát và dữ liệu tìm kiếm","Chốt 1 ngôn ngữ và giọng chính"]],
+["Pack Latinh có dấu","Dev",2,["Chế độ dễ: thiếu dấu tính là gần đúng","Mạo từ dính (l', del, au), số ↔ chữ","Tham số cho tiếng Đức: ß ↔ ss, ä ↔ ae"]],
+["Thanh ký tự có dấu và giọng đọc","Dev",1,["Thanh é, ñ, ü, ç… theo pack","TTS và chấm phát âm theo accent của ngôn ngữ"]],
+["Danh mục và cấp độ","Dev",1,["Dùng lại thang CEFR","Mở /…/learn/{ngôn ngữ mới}/… và bỏ nhãn “sắp có”"]],
+["Nội dung 30 bài A1–B1","Nội dung",12,["Kịch bản, thu âm với người bản xứ","Người bản xứ duyệt câu và cách viết tương đương","Bản dịch tiếng Việt và tiếng Anh"]]],
+tc:[["Unit","P0","Thiếu dấu","Đáp án “está”, gõ “esta” ở chế độ dễ và chế độ chuẩn.","Chế độ dễ: gần đúng. Chế độ chuẩn: sai, chỉ ra từ thiếu dấu."],
+["Unit","P1","Số và chữ","Gõ “15” cho “quince” (hoặc “quinze”).","Tính là đúng."],
+["E2E","P1","Thanh ký tự có dấu","Bấm ñ trên thanh ký tự khi con trỏ ở giữa từ.","Ký tự chèn đúng vị trí con trỏ; focus vẫn ở ô nhập."],
+["E2E","P0","Không ảnh hưởng tiếng Anh","Chạy lại toàn bộ test tự động của E2 và E4.","Tất cả vẫn pass."],
+["Thủ công","P0","Nội dung đạt chuẩn","Rà 30 bài.","Đủ 30 bài; mỗi bài có người bản xứ duyệt; không câu nào bị cắt mất âm."]]},
+
+{id:"E21",ph:"v3",n:"Ngôn ngữ học thứ ba: CJK",f:"Nhật hoặc Trung",d:"Ngôn ngữ không dùng khoảng trắng: chấm theo ký tự, chấp nhận cách viết khác (kana, giản thể), hiện furigana hoặc pinyin.",
+t:[["Pack CJK","Dev",3,["Chấm theo ký tự, tách bằng Intl.Segmenter","Nhật: chấp nhận kana thay kanji dựa vào cột reading","Trung: giản thể ↔ phồn thể, tuỳ chọn gõ pinyin","Số: 15 ↔ 十五"]],
+["Furigana hoặc pinyin","Dev",1.5,["Thẻ ruby, bật tắt được","Font Noto JP hoặc SC, chỉ tải khi cần"]],
+["Tách câu và căn chỉnh CJK","Dev",1.5,["Tách theo 。！？","Mô hình căn chỉnh WhisperX cho ngôn ngữ đó"]],
+["Thang JLPT hoặc HSK","Dev",1,["level_system riêng, quy đổi sang level_rank","Bộ câu kiểm tra trình độ riêng"]],
+["Nội dung 30 bài sơ cấp","Nội dung",14,["Kịch bản, thu âm người bản xứ","Cách đọc (reading) cho từng câu","Người bản xứ duyệt"]]],
+tc:[["Unit","P0","Chấm theo ký tự","Đáp án “今日は雪です”, gõ “今日は雨です”.","Chỉ ký tự 雨 bị đánh sai; phần sau che theo ký tự, không theo từ."],
+["Unit","P0","Kana thay kanji","Gõ “きょうはゆきです” cho “今日は雪です” (nếu chọn tiếng Nhật).","Tính là đúng nhờ cột reading."],
+["Unit","P1","Giản thể và phồn thể","Gõ “東西” cho “东西” (nếu chọn tiếng Trung).","Tính là đúng."],
+["E2E","P0","IME tiếng Nhật hoặc Trung","Soạn chữ bằng IME, nhấn Enter để chọn chữ.","Không chấm khi đang soạn; Enter sau khi chốt chữ mới chấm."],
+["Thủ công","P1","Furigana hoặc pinyin","Bật rồi tắt hiển thị cách đọc trên câu dài.","Cách đọc hiện đúng trên từng chữ, không đè dòng; tắt thì ẩn hết."],
+["Hiệu năng","P1","Font CJK","Mở trang tiếng Anh rồi trang CJK, xem tab Network.","Trang tiếng Anh không tải font CJK; trang CJK có LCP dưới 2,5 giây trên 4G."]]},
+
+{id:"E22",ph:"v3",n:"Mở rộng giao diện nhiều ngôn ngữ",f:"Thị trường mới",d:"Quy trình dịch giao diện bền vững và thêm 3–5 ngôn ngữ giao diện theo dữ liệu người dùng.",
+t:[["Quy trình dịch giao diện","Dev",1,["Tolgee: AI dịch nháp, người bản xứ duyệt","Ảnh chụp màn hình gắn với từng key cho người dịch"]],
+["Thêm 3–5 ngôn ngữ giao diện","Nội dung",6,["Chọn theo dữ liệu người dùng (vd es, ja, ko, id, pt-BR)","Thống nhất bảng thuật ngữ"]],
+["SEO theo thị trường","Dev",1.5,["hreflang, sitemap, ảnh OG theo locale","Mô tả PWA theo ngôn ngữ"]],
+["Kiểm tra RTL","Dev",1,["Chạy giao diện ở chế độ RTL với chuỗi Ả Rập giả","Sửa chỗ vỡ"]],
+["Dự phòng phát sinh v3","Dev",3,["Khoảng 15% thời gian v3"]]],
+tc:[["Thủ công","P0","Đủ bản dịch","Kiểm từng locale mới trong Tolgee và trên trang.","Đủ 100% key; không hiện key thô."],
+["Thủ công","P1","Người bản xứ dùng thử","Mỗi locale mới: 1 người bản xứ dùng app 30 phút.","Không có lỗi nghĩa nghiêm trọng; lỗi nhỏ đã sửa."],
+["E2E","P1","Định dạng theo locale","Xem ngày, số và câu có số nhiều ở từng locale.","Đúng quy tắc từng locale (vd “1 sentence” và “2 sentences”)."],
+["A11y","P1","RTL","Bật chế độ RTL, làm 3 câu trên màn chép chính tả.","Bố cục lật đúng chiều, không vỡ; ô nhập theo đúng hướng chữ."],
+["E2E","P2","Tự nhận ngôn ngữ","Đặt ngôn ngữ trình duyệt là ja, mở app lần đầu.","Mở giao diện ja (nếu đã có), không thì en."]]}
+];
+
+for(const ep of E){
+  ep.T=ep.t.map((x,i)=>({id:"T-"+ep.id+"-"+(i+1),k:ep.id+"."+(i+1),n:x[0],tr:x[1],d:x[2],s:x[3]||[],dep:x[4]||""}));
+  if(ep.at!==false){const i=ep.T.length;ep.T.push({id:"T-"+ep.id+"-"+(i+1),k:ep.id+"."+(i+1),n:"Chạy ticket test "+ep.id+" và sửa lỗi",tr:ep.tr||"Dev",d:ep.td||1,s:["Chạy hết test case P0 và P1 của "+ep.id,"Ghi Pass hoặc Fail vào bảng ticket test","Sửa lỗi P0 rồi chạy lại đến khi đạt điều kiện Done"],dep:""})}
+  ep.C=ep.tc.map((x,i)=>({id:"TC-"+ep.id+"-"+String(i+1).padStart(2,"0"),ty:x[0],pr:x[1],n:x[2],st:x[3],ex:x[4]}));
+}
+
+let start=DEF,WD=[],st={},db=null,ro=false;
+const F={fPh:"",fTr:"",fQ:"",fDone:false,tPh:"",tPr:"",tSt:""};
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const vn=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+const vny=d=>vn(d)+"/"+d.getFullYear();
+const dn=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const nd=x=>String(x).replace(".",",");
+const sd=x=>WD[Math.floor(x/2)],ed=x=>WD[Math.floor((x-1)/2)];
+
+function plan(){
+  WD=[];let d=pd(start);
+  while(WD.length<700){const w=d.getDay(),k=ymd(d);if(w>0&&w<6&&!HOL.some(h=>k>=h[0]&&k<=h[1]))WD.push(d);d=addD(d,1)}
+  const cur={},end={};
+  for(const ep of E){ep.a=1e9;ep.b=0;
+    for(const t of ep.T){let s=cur[t.tr]||0;if(t.dep)s=Math.max(s,end[t.dep]||0);const e=s+Math.max(1,Math.round(t.d*2));t.a=s;t.b=e;cur[t.tr]=e;end[t.k]=e;end[ep.id]=Math.max(end[ep.id]||0,e);ep.a=Math.min(ep.a,s);ep.b=Math.max(ep.b,e)}}
+}
+const phEnd=ph=>Math.max(...E.filter(e=>e.ph===ph).map(e=>e.b));
+
+function gantt(){
+  const d0=WD[0],last=Math.max(...E.map(e=>e.b)),dl=ed(last),tot=dn(dl)-dn(d0)+5;
+  const P=d=>(dn(d)-dn(d0))/tot*100;
+  const ms=[];let m=new Date(d0.getFullYear(),d0.getMonth()+1,1);while(m<=dl){ms.push(m);m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+  let h='<div class="gr gh"><div class="gl">Epic</div><div class="gt">';
+  if(!ms.length||P(ms[0])>7)h+='<span class="mo" style="left:0">Th'+(d0.getMonth()+1)+"/"+String(d0.getFullYear()).slice(2)+"</span>";
+  h+=ms.filter(x=>P(x)<93).map(x=>'<span class="mo" style="left:'+P(x)+'%">Th'+(x.getMonth()+1)+"/"+String(x.getFullYear()).slice(2)+"</span>").join("")+"</div></div>";
+  const lab={MVP:"MVP ra mắt beta","v1.1":"v1.1 xong",v2:"v2 xong",v3:"v3 xong"};
+  for(const ph of["MVP","v1.1","v2","v3"]){
+    const pe=ed(phEnd(ph)),x=P(addD(pe,1));
+    h+='<div class="gr gp"><div class="gl">Giai đoạn '+ph+'</div><div class="gt"><i class="ms" style="left:'+x+'%"></i><span class="mt" style="'+(x>55?"right:calc("+(100-x)+"% + 12px)":"left:calc("+x+"% + 12px)")+'">'+lab[ph]+" "+vny(pe)+"</span></div></div>";
+    for(const ep of E.filter(e=>e.ph===ph)){
+      const a=sd(ep.a),b=ed(ep.b),l=P(a),r=P(addD(b,1)),txt=vn(a)+"–"+vn(b);
+      h+='<div class="gr"><div class="gl" title="'+esc(ep.id+" "+ep.n)+'"><b>'+ep.id+"</b>"+esc(ep.n)+'</div><div class="gt"><span class="bar p-'+ph.replace(".","")+'" style="left:'+l+"%;width:"+Math.max(.6,r-l)+'%"></span><span class="bd" style="'+(r>78?"right:calc("+(100-l)+"% + 6px)":"left:calc("+r+"% + 6px)")+'">'+txt+"</span></div></div>";
+    }
+  }
+  const ov=ms.map(x=>'<i class="ml" style="left:'+P(x)+'%"></i>').join("")+HOL.map(hh=>{const a=pd(hh[0]),b=pd(hh[1]);if(dn(b)<dn(d0)||dn(a)>dn(dl))return"";const l=Math.max(0,P(a));return'<b class="hol" style="left:'+l+"%;width:"+((dn(b)-Math.max(dn(a),dn(d0))+1)/tot*100)+'%"><span>'+esc(hh[2])+"</span></b>"}).join("");
+  $("#gantt").innerHTML='<div class="ov">'+ov+"</div>"+h;
+  $("#dMvp").textContent=vny(ed(phEnd("MVP")));
+  $("#dV11").textContent=vny(ed(phEnd("v1.1")));
+  $("#dV2").textContent=vny(ed(phEnd("v2")));
+  $("#dV3").textContent=vny(ed(phEnd("v3")));
+  let dev=0,mvp=0;for(const ep of E)for(const t of ep.T)if(t.tr==="Dev"){dev+=t.d;if(ep.ph==="MVP")mvp+=t.d}
+  $("#fDays").textContent=nd(dev);
+  const w=Math.round((phEnd("MVP")/2)/5*10)/10;
+  $("#fMvpW").textContent=nd(w);$("#mvpW2").textContent=nd(w);
+}
+
+function tasks(){
+  $("#tasks").innerHTML=E.map(ep=>{
+    const sum=ep.T.reduce((a,t)=>a+t.d,0);
+    return '<section class="ep" data-ph="'+ep.ph+'" id="ep-'+ep.id+'"><div class="eh"><h3>'+ep.id+" · "+esc(ep.n)+"</h3><p>"+esc(ep.d)+'</p><p class="meta">'+ep.ph+" · "+esc(ep.f)+" · "+vn(sd(ep.a))+" → "+vny(ed(ep.b))+" · "+nd(sum)+' ngày công · <span id="c-'+ep.id+'"></span></p><div class="bar2"><i id="b-'+ep.id+'" style="width:0"></i></div></div>'+
+    '<div class="scroll"><table class="stack"><thead><tr><th>Xong</th><th>Task và subtask</th><th>Phụ trách</th><th>Ngày công</th><th>Bắt đầu</th><th>Kết thúc</th></tr></thead><tbody>'+
+    ep.T.map(t=>'<tr class="tk" data-k="'+t.id+'" data-ph="'+ep.ph+'" data-tr="'+esc(t.tr)+'" data-q="'+esc(fold(ep.id+" "+ep.n+" "+t.k+" "+t.n+" "+t.s.join(" ")))+'"><td><label class="ck"><input type="checkbox" data-id="'+t.id+'" aria-label="Đánh dấu xong '+esc(t.k+" "+t.n)+'"></label></td><td><b>'+t.k+'</b> <span class="tn">'+esc(t.n)+"</span>"+(t.s.length?"<ul>"+t.s.map((s,j)=>'<li><label><input type="checkbox" data-id="S-'+t.id.slice(2)+"-"+(j+1)+'"><span>'+esc(s)+"</span></label></li>").join("")+"</ul>":"")+"</td><td>"+esc(t.tr)+"</td><td>"+nd(t.d)+"</td><td>"+vn(sd(t.a))+"</td><td>"+vn(ed(t.b))+"</td></tr>").join("")+
+    "</tbody></table></div></section>";
+  }).join("");
+}
+
+function tests(){
+  $("#tests").innerHTML=E.map(ep=>'<section class="ep" data-ph="'+ep.ph+'" id="tc-'+ep.id+'"><div class="eh"><h3>'+ep.id+" · "+esc(ep.n)+'</h3><p class="meta">'+ep.ph+" · "+esc(ep.f)+" · "+ep.C.length+' test case · <span class="gate" id="g-'+ep.id+'"></span></p></div>'+
+    '<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Loại</th><th>Ưu tiên</th><th>Kịch bản</th><th>Kết quả</th></tr></thead><tbody>'+
+    ep.C.map(c=>'<tr class="tc" data-k="'+c.id+'" data-ph="'+ep.ph+'" data-pr="'+c.pr+'"><td><b>'+c.id+"</b></td><td>"+esc(c.ty)+'</td><td><span class="pr '+c.pr+'">'+c.pr+"</span></td><td><b>"+esc(c.n)+'</b><p><span class="lb">Bước:</span> '+esc(c.st)+'</p><p><span class="lb">Kỳ vọng:</span> '+esc(c.ex)+'</p></td><td><select data-id="'+c.id+'" aria-label="Kết quả '+c.id+'"><option value="">Chưa chạy</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="skip">Bỏ qua</option></select></td></tr>').join("")+
+    "</tbody></table></div></section>").join("");
+}
+
+function paint(id){
+  const el=document.querySelector('[data-id="'+id+'"]');if(!el)return;
+  const v=st[id]||"";
+  if(el.type==="checkbox"){el.checked=v==="done";const tr=el.closest("tr.tk");if(tr&&id.startsWith("T-"))tr.classList.toggle("done",v==="done")}
+  else{if(document.activeElement!==el)el.value=v;el.dataset.v=v}
+}
+const paintAll=()=>$$("[data-id]").forEach(el=>paint(el.dataset.id));
+
+function counts(){
+  let td=0,tt=0,cp=0,ct=0;
+  for(const ep of E){
+    const d=ep.T.filter(t=>st[t.id]==="done").length;td+=d;tt+=ep.T.length;
+    const c=$("#c-"+ep.id);if(c){c.textContent=d+"/"+ep.T.length+" task xong";c.className=d===ep.T.length?"ok":""}
+    const b=$("#b-"+ep.id);if(b)b.style.width=(d/ep.T.length*100)+"%";
+    const r=x=>st[x.id]||"";
+    const p0=ep.C.filter(x=>x.pr==="P0"),p1=ep.C.filter(x=>x.pr==="P1");
+    const p0ok=p0.filter(x=>r(x)==="pass").length,fail=ep.C.filter(x=>r(x)==="fail").length,p1ok=p1.filter(x=>r(x)==="pass").length;
+    const pass=ep.C.filter(x=>r(x)==="pass").length;cp+=pass;ct+=ep.C.length;
+    const ok=p0ok===p0.length&&!fail&&(!p1.length||p1ok/p1.length>=.9);
+    const g=$("#g-"+ep.id);
+    if(g){g.className="gate "+(ok?"ok":fail?"no":"");
+      g.textContent=ok?"Đạt điều kiện Done":"Chưa Done: "+[p0.length-p0ok?(p0.length-p0ok)+" P0 chưa pass":"",fail?fail+" test Fail":"",p1.length&&p1ok/p1.length<.9?"P1 pass "+p1ok+"/"+p1.length:""].filter(Boolean).join(", ")+" · đã pass "+pass+"/"+ep.C.length}
+  }
+  $("#fTasks").textContent=td+"/"+tt;$("#fTc").textContent=cp+"/"+ct;
+}
+
+function filt(){
+  const q=fold(F.fQ.trim());
+  for(const sec of $$("#tasks .ep")){let any=false;
+    for(const tr of sec.querySelectorAll("tr.tk")){const show=(!F.fPh||tr.dataset.ph===F.fPh)&&(!F.fTr||tr.dataset.tr===F.fTr)&&(!q||tr.dataset.q.includes(q))&&!(F.fDone&&st[tr.dataset.k]==="done");tr.hidden=!show;if(show)any=true}
+    sec.hidden=!any}
+  for(const sec of $$("#tests .ep")){let any=false;
+    for(const tr of sec.querySelectorAll("tr.tc")){const v=st[tr.dataset.k]||"none";const show=(!F.tPh||tr.dataset.ph===F.tPh)&&(!F.tPr||tr.dataset.pr===F.tPr)&&(!F.tSt||v===F.tSt);tr.hidden=!show;if(show)any=true}
+    sec.hidden=!any}
+}
+
+const note=t=>{$("#note").textContent=t};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const qs={};
+function readOnly(){ro=true;$$("[data-id]").forEach(el=>el.disabled=true);$("#start").disabled=true;note("Bạn đang có quyền xem nên không đánh dấu được. Nhờ chủ trang cấp quyền Contributor để cập nhật.")}
+function save(id,v){
+  st[id]=v;
+  if(!db){lsSet("nc-st",st);return}
+  qs[id]=(qs[id]||Promise.resolve()).then(()=>v?db.doc("status/"+id).set({v,at:Date.now()}):db.doc("status/"+id).delete()).catch(e=>{if(e&&e.code==="invalid_argument")readOnly();else note("Chưa lưu được ("+(e&&e.code||"lỗi")+"). Thử lại sau.")});
+}
+
+function rebuild(){plan();gantt();tasks();paintAll();counts();filt();if(ro)readOnly()}
+
+function boot(d){
+  Object.assign(F,d&&typeof d==="object"?d:{});
+  for(const k of["fPh","fTr","fQ","tPh","tPr","tSt"])$("#"+k).value=F[k];
+  $("#fDone").checked=!!F.fDone;
+  const ls=lsGet("nc-st");if(ls&&typeof ls==="object")st=ls;
+  const s0=lsGet("nc-start");if(typeof s0==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s0))start=s0;
+  $("#start").value=start;
+  tests();rebuild();
+  note("Trạng thái đang lưu trên trình duyệt này. Đang thử kết nối dữ liệu chung…");
+  connect();
+}
+
+async function connect(){
+  let x=null;try{x=await window.claude?.use?.("db")}catch{}
+  if(!x){note("Trạng thái chỉ lưu trên trình duyệt này (không có dữ liệu chung khi chưa đăng nhập hoặc mở ngoài claude.ai).");return}
+  db=x;st={};paintAll();counts();filt();
+  note("Đang tải trạng thái chung…");
+  const tm=setTimeout(()=>note("Chưa kết nối được dữ liệu chung; trạng thái đang hiện có thể chưa mới."),10000);
+  db.collection("status").onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(tm);if(!ro)note("Trạng thái lưu chung: ai mở trang này cũng thấy cùng tiến độ.")}
+    for(const ch of s.docChanges()){const id=ch.doc.id;st[id]=ch.type==="removed"?"":String(ch.doc.data()?.v||"");paint(id)}
+    counts();filt();
+  },e=>{clearTimeout(tm);note("Không tải được trạng thái chung ("+(e&&e.code||"lỗi")+").")});
+  db.doc("config/plan").onSnapshot(s=>{const v=s.exists?s.data()?.start:null;if(typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v!==start){start=v;$("#start").value=v;rebuild()}},()=>{});
+}
+
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.id){if(ro)return;const v=el.type==="checkbox"?(el.checked?"done":""):el.value;save(el.dataset.id,v);paint(el.dataset.id);counts();filt();return}
+  if(el.id==="start"){if(!/^\d{4}-\d{2}-\d{2}$/.test(el.value))return;start=el.value;rebuild();if(db)db.doc("config/plan").set({start}).catch(()=>{});else lsSet("nc-start",start);return}
+  if(el.id==="fDone"){F.fDone=el.checked;filt();return}
+  if(el.id in F){F[el.id]=el.value;filt()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="fQ"){F.fQ=e.target.value;filt()}});
+
+addEventListener("claude:export",e=>{
+  const lb={"":"Chưa chạy",pass:"Pass",fail:"Fail",skip:"Bỏ qua"};
+  const tr=[];for(const ep of E)for(const t of ep.T)tr.push({"Epic":ep.id+" "+ep.n,"Giai đoạn":ep.ph,"Task":t.k+" "+t.n,"Subtask":t.s.join("; "),"Phụ trách":t.tr,"Ngày công":nd(t.d),"Bắt đầu":vny(sd(t.a)),"Kết thúc":vny(ed(t.b)),"Trạng thái":st[t.id]==="done"?"Xong":"Chưa xong"});
+  const tc=[];for(const ep of E)for(const c of ep.C)tc.push({"ID":c.id,"Epic":ep.id+" "+ep.n,"Loại":c.ty,"Ưu tiên":c.pr,"Kịch bản":c.n,"Bước":c.st,"Kỳ vọng":c.ex,"Kết quả":lb[st[c.id]||""]});
+  e.detail.setRows("#tasks",tr);e.detail.setRows("#tests",tc);
+});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({...F}));
+if(h?.ready)h.ready(boot);else boot(h?.data??{});
+}
+</script>
+</body>
+</html>

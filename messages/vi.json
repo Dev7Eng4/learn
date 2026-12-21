@@ -1,0 +1,43 @@
+{
+  "Metadata": {
+    "title": "Beelingual: luyện nghe chép chính tả",
+    "description": "Nghe từng câu, gõ lại, chấm theo từng từ. Mỗi ngày giỏi hơn một chút."
+  },
+  "Common": {
+    "appName": "Beelingual",
+    "skipToContent": "Bỏ qua, tới nội dung chính",
+    "home": "Trang chủ"
+  },
+  "Theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống"
+  },
+  "Locale": {
+    "label": "Ngôn ngữ giao diện",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "Home": {
+    "tagline": "Bận như ong, mỗi ngày giỏi hơn một chút.",
+    "intro": "Nghe từng câu, gõ lại những gì bạn nghe được, rồi xem mình đúng tới đâu.",
+    "startLearning": "Bắt đầu học {language}",
+    "tabsLabel": "Cách học",
+    "tabPath": "Lộ trình",
+    "tabLibrary": "Thư viện",
+    "pathDescription": "Học theo từng chặng hợp với trình độ. Xong một tổ ong thì mở chặng tiếp theo.",
+    "libraryDescription": "Tự chọn bài theo chủ đề, trình độ, giọng đọc và độ dài.",
+    "comingSoon": "Sắp có"
+  },
+  "Learn": {
+    "title": "Học {language}",
+    "description": "Danh sách chủ đề và bài học sẽ nằm ở đây.",
+    "backHome": "Về trang chủ"
+  },
+  "NotFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+    "backHome": "Về trang chủ"
+  }
+}

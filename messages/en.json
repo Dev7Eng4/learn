@@ -1,0 +1,43 @@
+{
+  "Metadata": {
+    "title": "Beelingual: dictation listening practice",
+    "description": "Listen sentence by sentence, type what you hear, get word-by-word feedback. A little better every day."
+  },
+  "Common": {
+    "appName": "Beelingual",
+    "skipToContent": "Skip to main content",
+    "home": "Home"
+  },
+  "Theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "Locale": {
+    "label": "Interface language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "Home": {
+    "tagline": "Busy as a bee, a little better every day.",
+    "intro": "Listen to each sentence, type what you hear, then see how close you got.",
+    "startLearning": "Start learning {language}",
+    "tabsLabel": "Ways to learn",
+    "tabPath": "Path",
+    "tabLibrary": "Library",
+    "pathDescription": "Learn stage by stage at your level. Finish a honeycomb to unlock the next stage.",
+    "libraryDescription": "Pick lessons yourself by topic, level, accent and length.",
+    "comingSoon": "Coming soon"
+  },
+  "Learn": {
+    "title": "Learn {language}",
+    "description": "Topics and lessons will live here.",
+    "backHome": "Back to home"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
+  }
+}
